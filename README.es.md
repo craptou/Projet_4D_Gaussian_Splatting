@@ -6,6 +6,8 @@
 
 **Repositorio:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Publicado el 19 de noviembre de 2026 · Rama `main`.
 
+**Preparación nueva — 3 de diciembre:** [cámaras, sincronización aproximada y máscaras candidatas](docs/progress/paired-preparation.es.md). Se registran siete cámaras de entrenamiento; view11 reservada supera PnP contra el mapa congelado. Cinco instantes proporcionan 35 imágenes de entrenamiento y 5 reservadas. Se excluyen tres poses débiles. Faltan comprobar la coherencia geométrica y corregir máscaras de zonas oscuras o estrechas antes de entrenar.
+
 **Datos nuevos — 3 de diciembre:** [11 pares de fondo vacío y repetición fija](docs/progress/paired-capture.es.md) recuperados de la captura con tabla de motivos. Se excluyen los intervalos de seguimiento; se verificaron 22 vídeos y 11 imágenes de fondo. [Pares grabados](docs/assets/paired-capture-1.jpg). Faltan la calibración, la sincronización y la cobertura aérea antes del experimento de aprender primero el entorno.
 
 ¿Puede una única repetición guardada de un truco de skate, grabada desde varios puntos de vista móviles, convertirse en una representación 3D dinámica que permita generar vistas nuevas?

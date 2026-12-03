@@ -1,0 +1,270 @@
+{
+  "geometry": {
+    "date": "2026-12-03",
+    "source_sha256": "94d3add35fb46906d096daaad9883facebdf8ab507f113449506c20c3ae16cbb",
+    "training_views": [
+      "view01",
+      "view02",
+      "view03",
+      "view04",
+      "view05",
+      "view06",
+      "view07",
+      "view08",
+      "view09",
+      "view10"
+    ],
+    "reserved_holdout": "view11",
+    "holdout_used_in_mapping": false,
+    "models": [
+      {
+        "model_id": 0,
+        "registered_images": 7,
+        "names": [
+          "view01.png",
+          "view02.png",
+          "view03.png",
+          "view05.png",
+          "view08.png",
+          "view09.png",
+          "view10.png"
+        ],
+        "points3D": 556,
+        "mean_reprojection_error": 0.3992210407279686,
+        "cameras": {
+          "1": [
+            844.2613733589905,
+            563.0,
+            1218.0
+          ]
+        }
+      }
+    ],
+    "elapsed_seconds": 6.35999999998603,
+    "assumptions": "Shared SIMPLE_PINHOLE; focal initialized 2040px and optimized; principal point fixed at (563,1218); full-resolution real empty backgrounds.",
+    "limitations": "Arbitrary scale and orientation; no metric ground truth. Background reprojection residual does not validate board geometry. Holdout pose not yet estimated."
+  },
+  "holdout": {
+    "camera_id": "view11",
+    "world_to_camera": [
+      [
+        0.9441994042044485,
+        0.004633335538180495,
+        0.32934179404040903,
+        0.5254961439034387
+      ],
+      [
+        0.00865881900886797,
+        0.9992063111204604,
+        -0.03888152093749993,
+        0.002805004884121047
+      ],
+      [
+        -0.3292605502536498,
+        0.039563619890401996,
+        0.9434098844234311,
+        0.6068714085158116
+      ]
+    ],
+    "intrinsics": [
+      844.2613733589905,
+      563.0,
+      1218.0
+    ],
+    "quality": {
+      "correspondences": 365,
+      "inliers": 356,
+      "inlier_ratio": 0.9753424657534246,
+      "median_error_px": 0.4938009205465545,
+      "mean_error_px": 0.6533670214917114,
+      "p95_error_px": 1.7778855181392461,
+      "positive_depth_ratio": 1.0
+    },
+    "accepted": true,
+    "map_sha256": {
+      "cameras.bin": "cc514f8232c543b522ffd373d52c7b7052d08ceac6c806a83f19ea084cba6841",
+      "frames.bin": "2c87b9b20a52ebb150ab9b5b0fac5a80b56e9c61b763454eef78f3806a3c27d1",
+      "images.bin": "4c22686350a0c9ee67749cce2744d7753824715522ca6035b648188e14dd0c9b",
+      "points3D.bin": "ba981afc3fa0da2665ed2d9f1b741e5d08b38b64afdd4fc3199708bf4eb3e962",
+      "rigs.bin": "73e4d5f0da0a84a5711b46ae716a149f1532832f95bb09b4b01e73cf2c5afbe9"
+    },
+    "split": "Query pixels used only for localization against frozen training map, not map/4D optimization",
+    "limitations": "Shared estimated intrinsics; no independent ground-truth camera calibration. Viewpoint independence needs separate review."
+  },
+  "alignment": {
+    "source_sha256": "94d3add35fb46906d096daaad9883facebdf8ab507f113449506c20c3ae16cbb",
+    "fps": 60,
+    "score": "HARD FLIP / Score 64",
+    "method": "Score green-digit mask IoU >=0.65, confirmed in >=3/5 frames; one event, constant shift only",
+    "cameras": [
+      {
+        "id": "view01",
+        "score_onset_frame": 99,
+        "score_onset_seconds": 1.65,
+        "frames": 228
+      },
+      {
+        "id": "view02",
+        "score_onset_frame": 54,
+        "score_onset_seconds": 0.9,
+        "frames": 198
+      },
+      {
+        "id": "view03",
+        "score_onset_frame": 89,
+        "score_onset_seconds": 1.4833333333333334,
+        "frames": 234
+      },
+      {
+        "id": "view04",
+        "score_onset_frame": 88,
+        "score_onset_seconds": 1.4666666666666666,
+        "frames": 234
+      },
+      {
+        "id": "view05",
+        "score_onset_frame": 85,
+        "score_onset_seconds": 1.4166666666666667,
+        "frames": 228
+      },
+      {
+        "id": "view06",
+        "score_onset_frame": 87,
+        "score_onset_seconds": 1.45,
+        "frames": 228
+      },
+      {
+        "id": "view07",
+        "score_onset_frame": 87,
+        "score_onset_seconds": 1.45,
+        "frames": 228
+      },
+      {
+        "id": "view08",
+        "score_onset_frame": 86,
+        "score_onset_seconds": 1.4333333333333333,
+        "frames": 228
+      },
+      {
+        "id": "view09",
+        "score_onset_frame": 85,
+        "score_onset_seconds": 1.4166666666666667,
+        "frames": 228
+      },
+      {
+        "id": "view10",
+        "score_onset_frame": 89,
+        "score_onset_seconds": 1.4833333333333334,
+        "frames": 234
+      },
+      {
+        "id": "view11",
+        "score_onset_frame": 89,
+        "score_onset_seconds": 1.4833333333333334,
+        "frames": 234
+      }
+    ],
+    "common_pre_score_start_seconds": -0.85,
+    "inspection_times_relative_to_score": [
+      -0.85,
+      -0.65,
+      -0.45,
+      -0.25,
+      -0.05
+    ],
+    "limitations": "Single UI event is approximate synchronization, not frame-perfect simulation ground truth. Inspect board poses across views before training; camera transitions may remove early flip frames."
+  },
+  "training_cameras": [
+    "view01",
+    "view02",
+    "view03",
+    "view05",
+    "view08",
+    "view09",
+    "view10"
+  ],
+  "excluded_cameras": [
+    "view04",
+    "view06",
+    "view07"
+  ],
+  "failed_localizations": {
+    "view04": "Insufficient 2D-3D correspondences",
+    "view06": "Insufficient 2D-3D correspondences",
+    "view07": {
+      "correspondences": 30,
+      "inliers": 18,
+      "inlier_ratio": 0.6,
+      "median_error_px": 0.6879563845499679,
+      "mean_error_px": 1.0636620842403208,
+      "p95_error_px": 3.1878255717632062,
+      "positive_depth_ratio": 1.0
+    }
+  },
+  "candidate_masks": {
+    "method": "Max RGB difference >35 against real paired empty reference; rows 400:1150; largest 8-connected component",
+    "pixels": {
+      "view01": [
+        1804,
+        5219,
+        3862,
+        3666,
+        4641
+      ],
+      "view02": [
+        1669,
+        4346,
+        3680,
+        1320,
+        4965
+      ],
+      "view03": [
+        6725,
+        124,
+        1254,
+        6994,
+        9335
+      ],
+      "view05": [
+        770,
+        4672,
+        4671,
+        2578,
+        4054
+      ],
+      "view08": [
+        125,
+        1765,
+        514,
+        1765,
+        407
+      ],
+      "view09": [
+        565,
+        2188,
+        1059,
+        1798,
+        951
+      ],
+      "view10": [
+        728,
+        2143,
+        1585,
+        1652,
+        875
+      ],
+      "view11": [
+        305,
+        1783,
+        1383,
+        1101,
+        746
+      ]
+    }
+  },
+  "training_images": 35,
+  "reserved_images": 5,
+  "artifacts_verified": true,
+  "tests_passed": 9,
+  "training_launched": false
+}
