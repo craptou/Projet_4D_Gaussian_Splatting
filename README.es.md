@@ -6,6 +6,8 @@
 
 **Repositorio:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Publicado el 19 de noviembre de 2026 · Rama `main`.
 
+**Entrenamiento temporal largo preparado:** [comando, seguimiento y reanudación](docs/long-temporal-training.md). Preparación externa completada: 17 instantes, 102 imágenes de entrenamiento y 17 reservadas, con máscaras candidatas revisadas. Se entrenan 30.000 pasos de deformación 4DGS de tabla, manteniendo congelado el fondo densificado. Pasaron pruebas GPU y reanudación; ejecución larga pendiente del autor.
+
 **Material del oral — 3 de diciembre:** [8 diapositivas inglesas / PDF](presentations/oral-2026-12-03.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.en.pptx) · [Guion inglés](presentations/oral-2026-12-03.script.en.pdf) · [Ficha francesa](presentations/oral-2026-12-03.revision.fr.pdf). Unos 6 min 10 s, con resultados estáticos actuales y el [primer ensayo temporal incompleto](docs/progress/urgent-temporal.es.md). Se entrenó la red 4DGS solo para la tabla en cinco instantes; todavía no recupera un flip fiel.
 
 **Densificación completada — 3 de diciembre:** [experimento controlado y resultados](docs/progress/background-densification.es.md). Mismo presupuesto de 90.000 pasos; fondo de 3.336→20.000 puntos, tabla de 1.101. El PSNR vacío reservado mejora 16,47→22,30 dB; la tabla congelada muestra menos duplicación y disminuye el error del cambio con/sin tabla. [Grabación / población fija / densificada](docs/assets/background-densification-board.jpg). Persisten defectos; es un instante estático, no reconstrucción 4D animada.

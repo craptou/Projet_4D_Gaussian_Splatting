@@ -21,7 +21,7 @@ def linux_path(path):
     return subprocess.check_output(['wsl','-d','Ubuntu-22.04','--','wslpath','-a',str(path)],
                                    encoding='utf-8').strip()
 
-def stop_worker(folder):
+def stop_worker(folder,script_name='train_background_first.py'):
     # Verify both worker script and unique run directory before signalling a PID.
     code="""import os,signal,sys
 from pathlib import Path
@@ -32,11 +32,12 @@ if file.exists():
     proc=Path('/proc')/str(pid)/'cmdline'
     if pid>1 and proc.exists():
         args=proc.read_bytes().split(b'\\0')
-        if str(folder).encode() in args and any(a.endswith(b'/scripts/train_background_first.py') for a in args):
+        expected=('/scripts/'+sys.argv[2]).encode()
+        if str(folder).encode() in args and any(a.endswith(expected) for a in args):
             os.kill(pid,signal.SIGTERM)
 """
     subprocess.run(['wsl','-d','Ubuntu-22.04','--','/opt/skate4d/venv/bin/python',
-                    '-c',code,linux_path(folder)],check=True,timeout=30)
+                    '-c',code,linux_path(folder),script_name],check=True,timeout=30)
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
