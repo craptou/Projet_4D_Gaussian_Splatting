@@ -6,6 +6,8 @@
 
 **Repository:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Published 19 November 2026 · Branch `main`.
 
+**Longer static run ready:** [PowerShell command, monitoring and outputs](docs/long-background-training.md). Uses the installed upstream default budget of 30,000 steps per phase (90,000 total); retains the short pilot's other settings to isolate duration. GPU smoke test passed; full run awaits owner launch. Temporal board animation remains a later stage.
+
 **New experiment — 3 December:** [empty-background pretraining and actual parameter freezing](docs/progress/background-first.en.md). Executed static pilot with six training views and reserved view11, plus an unfrozen control. Background tensors remain exactly unchanged in the frozen stage. Candidate-mask PSNR is 21.89 vs 20.85 dB, but the larger-box advantage is only 0.14 dB; ghosting and a blurred environment remain. [Board comparison](docs/assets/background-first-board.jpg). No temporal reconstruction is claimed.
 
 **New preparation — 3 December:** [camera estimation, approximate replay alignment and candidate masks](docs/progress/paired-preparation.en.md). Seven training cameras register; reserved view11 passes independent PnP localization against the frozen map. Five instants produce 35 training and 5 reserved images. Three weak camera poses are excluded. Masks still miss dark/thin board regions; geometric consistency and mask correction precede training.

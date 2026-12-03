@@ -6,6 +6,8 @@
 
 **Repositorio:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Publicado el 19 de noviembre de 2026 · Rama `main`.
 
+**Ensayo estático largo preparado:** [comando PowerShell, seguimiento y archivos](docs/long-background-training.md). Presupuesto original de 30.000 pasos por etapa (90.000 en total), conservando los demás ajustes para aislar la duración. Prueba GPU corta superada; ejecución completa pendiente del autor. La animación temporal de la tabla será una etapa posterior.
+
 **Experimento nuevo — 3 de diciembre:** [preentrenamiento del fondo y congelación efectiva](docs/progress/background-first.es.md). Prueba estática ejecutada con seis vistas de entrenamiento, view11 reservada y un control sin congelación. Los tensores del fondo congelado permanecen idénticos. PSNR de máscara: 21,89 frente a 20,85 dB; la ventaja en la caja ampliada es solo 0,14 dB. Persisten estructuras fantasma y un entorno borroso. [Comparación de tabla](docs/assets/background-first-board.jpg). Sin reconstrucción temporal demostrada.
 
 **Preparación nueva — 3 de diciembre:** [cámaras, sincronización aproximada y máscaras candidatas](docs/progress/paired-preparation.es.md). Se registran siete cámaras de entrenamiento; view11 reservada supera PnP contra el mapa congelado. Cinco instantes proporcionan 35 imágenes de entrenamiento y 5 reservadas. Se excluyen tres poses débiles. Faltan comprobar la coherencia geométrica y corregir máscaras de zonas oscuras o estrechas antes de entrenar.

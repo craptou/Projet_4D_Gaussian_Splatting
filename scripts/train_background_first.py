@@ -3,7 +3,7 @@
 Uses the pinned upstream coarse renderer with a small fixed Gaussian population.
 No deformation network or densification: this isolates freezing at one instant.
 """
-import hashlib,json,math,sys,time
+import argparse,hashlib,json,math,os,subprocess,sys,time
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
@@ -53,10 +53,20 @@ def fingerprint(population):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=ROOT/'outputs/background-first-2026-12-03')
+    parser.add_argument('--background-steps',type=int,default=2000)
+    parser.add_argument('--actor-steps',type=int,default=1500)
+    parser.add_argument('--control-steps',type=int,default=1500)
+    parser.add_argument('--progress-every',type=int,default=250)
+    args=parser.parse_args()
+    if min(args.background_steps,args.actor_steps,args.control_steps,args.progress_every)<=0:
+        raise ValueError('Step counts must be positive')
     torch.manual_seed(42);np.random.seed(42)
     torch.set_num_threads(4)
-    out=ROOT/'outputs/background-first-2026-12-03'
+    out=args.output.resolve()
     if (out/'result.json').exists():raise ValueError('Experiment already completed')
+    (out/'worker.pid').write_text(str(os.getpid()))
     source=ROOT/'data/processed/true-skate-paired-2026-12-03'
     manifest=json.loads((source/'manifest.json').read_text())
     gate=json.loads((out/'geometry-gate.json').read_text())
@@ -94,8 +104,14 @@ def main():
     pipeline=SimpleNamespace(debug=False,compute_cov3D_python=False,convert_SHs_python=False)
     black=torch.zeros(3,device='cuda')
     def draw(populations,d):return render(d['camera'],joined(*populations),pipeline,black,stage='coarse')['render']
-    history=[];started=time.monotonic()
+    history=[];checkpoint_metrics=[];started=time.monotonic()
+    completed=0;total=args.background_steps+args.actor_steps+args.control_steps
+    def clock(seconds):
+        seconds=max(0,int(seconds));return f'{seconds//3600:02d}:{seconds//60%60:02d}:{seconds%60:02d}'
     def fit(label,populations,optimizers,steps,empty=False):
+        nonlocal completed
+        phase_started=time.monotonic()
+        print(f'\nDEBUT {label}: {steps} etapes | GPU: {torch.cuda.get_device_name()}',flush=True)
         for step in range(steps):
             d=train[step%len(train)]
             for opt in optimizers:opt.zero_grad(set_to_none=True)
@@ -107,10 +123,40 @@ def main():
             with torch.no_grad():
                 for p in populations:
                     if p.scale.requires_grad:p.scale.clamp_(-8,1.5)
-            if (step+1)%250==0:
-                row=dict(stage=label,step=step+1,loss=float(loss),elapsed_seconds=time.monotonic()-started)
-                history.append(row);print(json.dumps(row),flush=True)
-    fit('empty-background',[bg],[bg.optimizer()],2000,True)
+            if (step+1)%args.progress_every==0 or step+1==steps:
+                elapsed=time.monotonic()-started
+                phase_elapsed=time.monotonic()-phase_started
+                done=completed+step+1
+                remaining=(steps-step-1)*phase_elapsed/(step+1)
+                row=dict(stage=label,step=step+1,steps=steps,loss=float(loss),elapsed_seconds=elapsed,
+                    stage_eta_seconds=remaining,total_eta_seconds=(total-done)*elapsed/done,
+                    completed_steps=done,total_steps=total)
+                try:
+                    gpu=subprocess.check_output(['/usr/lib/wsl/lib/nvidia-smi',
+                        '--query-gpu=utilization.gpu,memory.used','--format=csv,noheader,nounits'],
+                        text=True,timeout=3).strip()
+                except (OSError,subprocess.SubprocessError):gpu='indisponible'
+                row['gpu_utilization_percent_and_memory_mib']=gpu
+                history.append(row)
+                (out/'progress.json').write_text(json.dumps(row,indent=2)+'\n')
+                print(f'{label} {step+1:,}/{steps:,} ({100*(step+1)/steps:.1f}%) | '
+                    f'total {done:,}/{total:,} | ecoule {clock(elapsed)} | '
+                    f'restant phase ~{clock(remaining)}, total ~{clock(row["total_eta_seconds"])} | '
+                    f'perte {float(loss):.5f} | GPU % / MiB: {gpu}',flush=True)
+            if step+1 in {2000,7000,15000,30000,steps}:
+                checkpoint=out/'checkpoints';checkpoint.mkdir(exist_ok=True)
+                torch.save({f'population_{i}':{k:v.detach().cpu() for k,v in p.state_dict().items()}
+                            for i,p in enumerate(populations)},checkpoint/f'{label}-{step+1}.pt')
+                with torch.no_grad():
+                    errors=[(draw(populations,d).clamp(0,1)-(d['empty'] if empty else d['target'])).square().mean()
+                            for d in train]
+                    psnr=float(torch.stack([-10*e.log10() for e in errors]).mean())
+                    checkpoint_metrics.append(dict(stage=label,step=step+1,training_full_psnr_db=psnr))
+                    preview=draw(populations,data[-1]).clamp(0,1).permute(1,2,0).cpu().numpy()
+                    Image.fromarray((preview*255).round().astype(np.uint8)).save(checkpoint/f'{label}-{step+1}.png')
+                print(f'SAUVEGARDE {label} / {step+1} | PSNR moyen des 6 vues apprentissage: {psnr:.2f} dB',flush=True)
+        completed+=steps
+    fit('empty-background',[bg],[bg.optimizer()],args.background_steps,True)
     bg_state={k:v.detach().clone() for k,v in bg.state_dict().items()}
     before=fingerprint(bg)
     torch.save({k:v.cpu() for k,v in bg_state.items()},out/'background.pt')
@@ -118,7 +164,7 @@ def main():
         empty_predictions={d['record']['camera_id']:draw([bg],d).detach().clone() for d in data}
     frozen_actor=actor();actor_initial={k:v.detach().clone() for k,v in frozen_actor.state_dict().items()}
     bg.requires_grad_(False)
-    fit('frozen-background-plus-board',[bg,frozen_actor],[frozen_actor.optimizer()],1500)
+    fit('frozen-background-plus-board',[bg,frozen_actor],[frozen_actor.optimizer()],args.actor_steps)
     after=fingerprint(bg)
     assert before==after,'Frozen background changed'
     with torch.no_grad():
@@ -126,7 +172,7 @@ def main():
     torch.save({k:v.detach().cpu() for k,v in frozen_actor.state_dict().items()},out/'frozen-actor.pt')
     bg.requires_grad_(True);bg.load_state_dict(bg_state)
     joint_actor=actor();joint_actor.load_state_dict(actor_initial)
-    fit('unfrozen-background-control',[bg,joint_actor],[bg.optimizer(),joint_actor.optimizer()],1500)
+    fit('unfrozen-background-control',[bg,joint_actor],[bg.optimizer(),joint_actor.optimizer()],args.control_steps)
     joint_hash=fingerprint(bg)
     torch.save({k:v.detach().cpu() for k,v in bg.state_dict().items()},out/'joint-background.pt')
     torch.save({k:v.detach().cpu() for k,v in joint_actor.state_dict().items()},out/'joint-actor.pt')
@@ -155,10 +201,10 @@ def main():
         source_sha256=manifest['source_sha256'],sample_index=3,time_relative_to_score=-.25,
         training_cameras=selected,heldout_camera='view11',resolution=[width,height],
         world_scale=factor,background_gaussians=len(xyz),actor_gaussians=len(actor_xyz),
-        steps=dict(background=2000,frozen_actor=1500,joint_control=1500),
+        steps=dict(background=args.background_steps,frozen_actor=args.actor_steps,joint_control=args.control_steps),
         frozen_background_hashes_before=before,frozen_background_hashes_after=after,
         frozen_background_unchanged=before==after,joint_background_changed=joint_hash!=before,
-        metrics=metrics,history=history,elapsed_seconds=time.monotonic()-started,
+        metrics=metrics,history=history,checkpoint_metrics=checkpoint_metrics,elapsed_seconds=time.monotonic()-started,
         peak_torch_allocated_bytes=torch.cuda.max_memory_allocated(),gpu=torch.cuda.get_device_name(),
         limitations='One static instant, six selected training views, approximate masks and event timing. Fixed population, degree-zero SH, no densification or deformation. Restricted coarse-renderer pilot, not full 4DGS training. Background subtraction masks are not independent ground truth. View11 near training viewpoints; no novel-time, tracking or rotation claim.')
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')

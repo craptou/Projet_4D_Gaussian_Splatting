@@ -1,0 +1,17 @@
+{
+  "default_steps": 30000,
+  "production_phase_count": 3,
+  "production_total_steps": 90000,
+  "scope": "Static duration-only experiment; full run not launched",
+  "smoke_steps": {
+    "background": 2,
+    "frozen_actor": 2,
+    "joint_control": 2
+  },
+  "smoke_success": true,
+  "checkpoint_weights_and_previews": 3,
+  "frozen_background_unchanged": true,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "worker_stop_integration_check_passed": true,
+  "log": "outputs/background-duration-smoke-20261203-165852-201306Z/logs/training.log"
+}
