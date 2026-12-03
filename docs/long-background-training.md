@@ -43,10 +43,10 @@ Optional checks:
 .\.venv\Scripts\python.exe scripts/long_background_first.py --smoke-test
 ```
 
-The full-pipeline smoke check was executed successfully; it is not a meaningful reconstruction result. Progress counters, GPU telemetry, three checkpoint/preview pairs, exact background freezing and Linux-worker termination were checked. [Validation evidence](evidence/long-background-launcher-check.json). The long experiment is prepared for the owner to launch and has not been executed by the assistant.
+The full-pipeline smoke check was executed successfully; it is not a meaningful reconstruction result. Progress counters, GPU telemetry, three checkpoint/preview pairs, exact background freezing and Linux-worker termination were checked. [Validation evidence](evidence/long-background-launcher-check.json). The owner subsequently completed the long experiment; [reviewed results and comparisons](progress/background-duration.en.md) are available. The assistant did not launch another long run during review.
 
 ## Español
 
 Ejecutar el mismo comando desde PowerShell en la raíz del repositorio. Se realizan **30.000 pasos por etapa**, 90.000 en total: fondo vacío, tabla con fondo congelado y control sin congelación. Es todavía el ensayo estático, sin animación 4D ni densificación. Solo se toma del código original el presupuesto de pasos; el resto conserva los ajustes del ensayo corto.
 
-Se muestran progreso, pérdida, tiempo transcurrido, estimación restante y uso de GPU. Se conservan logs, checkpoints a 2.000/7.000/15.000/30.000 pasos y la comparación final en una carpeta nueva por ejecución. `Ctrl+C` detiene el worker correspondiente; no hay reanudación automática. No se reinstalan paquetes. Se verificó el recorrido completo con dos pasos por etapa; el entrenamiento largo queda pendiente del lanzamiento del autor.
+Se muestran progreso, pérdida, tiempo transcurrido, estimación restante y uso de GPU. Se conservan logs, checkpoints a 2.000/7.000/15.000/30.000 pasos y la comparación final en una carpeta nueva por ejecución. `Ctrl+C` detiene el worker correspondiente; no hay reanudación automática. No se reinstalan paquetes. El autor ya completó el ensayo largo; véanse los [resultados revisados](progress/background-duration.es.md).

@@ -6,7 +6,7 @@
 
 **Repositorio:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Publicado el 19 de noviembre de 2026 · Rama `main`.
 
-**Ensayo estático largo preparado:** [comando PowerShell, seguimiento y archivos](docs/long-background-training.md). Presupuesto original de 30.000 pasos por etapa (90.000 en total), conservando los demás ajustes para aislar la duración. Prueba GPU corta superada; ejecución completa pendiente del autor. La animación temporal de la tabla será una etapa posterior.
+**Ensayo estático largo completado — 3 de diciembre:** [resultados revisados](docs/progress/background-duration.es.md) · [comando y seguimiento](docs/long-background-training.md). El autor ejecutó 30.000 pasos por etapa, 90.000 en total, en unos 9 min 25 s. Mejora el entorno, pero se estanca la máscara de tabla congelada; el control largo sin congelación es mejor en esa región. Persisten artefactos en la caja ampliada. [Comparación de tabla](docs/assets/background-duration-board.jpg). La animación temporal será una etapa posterior.
 
 **Experimento nuevo — 3 de diciembre:** [preentrenamiento del fondo y congelación efectiva](docs/progress/background-first.es.md). Prueba estática ejecutada con seis vistas de entrenamiento, view11 reservada y un control sin congelación. Los tensores del fondo congelado permanecen idénticos. PSNR de máscara: 21,89 frente a 20,85 dB; la ventaja en la caja ampliada es solo 0,14 dB. Persisten estructuras fantasma y un entorno borroso. [Comparación de tabla](docs/assets/background-first-board.jpg). Sin reconstrucción temporal demostrada.
 

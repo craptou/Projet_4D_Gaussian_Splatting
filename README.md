@@ -6,7 +6,7 @@
 
 **Repository:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Published 19 November 2026 · Branch `main`.
 
-**Longer static run ready:** [PowerShell command, monitoring and outputs](docs/long-background-training.md). Uses the installed upstream default budget of 30,000 steps per phase (90,000 total); retains the short pilot's other settings to isolate duration. GPU smoke test passed; full run awaits owner launch. Temporal board animation remains a later stage.
+**Longer static run completed — 3 December:** [reviewed results](docs/progress/background-duration.en.md) · [command and monitoring](docs/long-background-training.md). The owner ran 30,000 steps per phase, 90,000 total, in about 9 min 25 s. The environment improves, but the frozen-board mask score stagnates; the long unfrozen control is better there. Enlarged-region artifacts remain. [Recorded / short / long comparisons](docs/assets/background-duration-board.jpg). Temporal board animation remains a later stage.
 
 **New experiment — 3 December:** [empty-background pretraining and actual parameter freezing](docs/progress/background-first.en.md). Executed static pilot with six training views and reserved view11, plus an unfrozen control. Background tensors remain exactly unchanged in the frozen stage. Candidate-mask PSNR is 21.89 vs 20.85 dB, but the larger-box advantage is only 0.14 dB; ghosting and a blurred environment remain. [Board comparison](docs/assets/background-first-board.jpg). No temporal reconstruction is claimed.
 
