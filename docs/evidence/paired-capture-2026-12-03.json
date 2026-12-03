@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-03",
+  "stage": "Paired capture extraction, before calibration/training",
+  "source": "ScreenRecording_12-03-2026 11-04-13_1.mp4",
+  "source_sha256": "94d3add35fb46906d096daaad9883facebdf8ab507f113449506c20c3ae16cbb",
+  "source_unchanged": true,
+  "pair_count": 11,
+  "clip_count": 22,
+  "total_decoded_frames": 5364,
+  "total_duration_seconds": 89.4,
+  "total_clip_bytes": 16898941,
+  "resolution": [
+    1126,
+    2436
+  ],
+  "export_fps": 60,
+  "method": "Visually reviewed windows, 10 FPS pixel comparison to real empty reference, inward 0.1s margins, five SIFT comparisons per exported passage",
+  "reference_check_resolution": [
+    320,
+    692
+  ],
+  "backgrounds": [
+    {
+      "id": "view01",
+      "path": "background/view01.png",
+      "sha256": "4f5c6b66e4a91f9d6dd746da16e316d8dadd5d706ff022f019b9ae42c2d40223",
+      "source_time_seconds": 34.0,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view02",
+      "path": "background/view02.png",
+      "sha256": "6eb37cb79daafc2c2b1fa99e943650136138ca731b3d603177f796548e9cdd7d",
+      "source_time_seconds": 103.0,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view03",
+      "path": "background/view03.png",
+      "sha256": "649bfb49bdf0395945191ecfcf5f22cc1d457e13f6e5d45b916217d98c9d30ce",
+      "source_time_seconds": 182.0,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view04",
+      "path": "background/view04.png",
+      "sha256": "70b8f87bb4e8b8f612a1796fbcc25d6ec3d9ed3af7e390fd3bef48daf7f0c029",
+      "source_time_seconds": 254.0,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view05",
+      "path": "background/view05.png",
+      "sha256": "58e5c1f8561ac6fe37303ee482673fbabd79d1a837f4b1e229bfd96afa367211",
+      "source_time_seconds": 304.5,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view06",
+      "path": "background/view06.png",
+      "sha256": "fc2e89d613d5e95f450ba74ffd1c356190060ab78a732192e8465754b1827250",
+      "source_time_seconds": 361.0,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view07",
+      "path": "background/view07.png",
+      "sha256": "45cbb8322ec1b9dbd6de8f8c0bf8e005db0b9be4d94bf1df819a203c15d549a4",
+      "source_time_seconds": 399.5,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view08",
+      "path": "background/view08.png",
+      "sha256": "4d7155c8106a01c31f9ad89a633c92acf14e525955483bb04aba6df115d51ba9",
+      "source_time_seconds": 437.5,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view09",
+      "path": "background/view09.png",
+      "sha256": "ae1cea4ce6acfc807b01d4519b72fa228e045f2f1fc87a317bdcf7ea8a13b40c",
+      "source_time_seconds": 471.5,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view10",
+      "path": "background/view10.png",
+      "sha256": "a9856bcb7adb13495a08add7edd59fcf9ff599a1c061cbda8368553824f41101",
+      "source_time_seconds": 500.5,
+      "visually_reviewed_empty": true
+    },
+    {
+      "id": "view11",
+      "path": "background/view11.png",
+      "sha256": "e88521f63b79000718cb8d6aa2e09d0ffc7cc0129d2a38e8583c76226de1c68c",
+      "source_time_seconds": 525.5,
+      "visually_reviewed_empty": true
+    }
+  ],
+  "clips": [
+    {
+      "path": "approach/view01.mp4",
+      "sha256": "107e31432fd1e4d919998fbf232ab9812af045fdd297f549c46176b85940e818",
+      "bytes": 710868,
+      "frames": 312,
+      "duration_seconds": 5.2,
+      "source_start_seconds": 33.0,
+      "source_end_seconds": 38.2,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.0007451858590020902,
+      "max_reference_p90_pixels": 0.028646849709790485
+    },
+    {
+      "path": "replay/view01.mp4",
+      "sha256": "7b2e7e9f49e35746ab7da3fbfb34ac76846cf5ec806ac46188319a59f3061f4e",
+      "bytes": 885932,
+      "frames": 228,
+      "duration_seconds": 3.8,
+      "source_start_seconds": 51.1,
+      "source_end_seconds": 54.9,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.0440408859479405,
+      "max_reference_p90_pixels": 0.17138836661522014
+    },
+    {
+      "path": "approach/view02.mp4",
+      "sha256": "7c87c48db2acf9b829d3937883bee9493060b470053957700aaff1d0cab1e3d9",
+      "bytes": 632900,
+      "frames": 264,
+      "duration_seconds": 4.4,
+      "source_start_seconds": 102.3,
+      "source_end_seconds": 106.7,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.06035170516518826,
+      "max_reference_p90_pixels": 0.24403081511131458
+    },
+    {
+      "path": "replay/view02.mp4",
+      "sha256": "921847220b7f134ef29ef36026d75e855eddb8fc195bc2021fd068066160f9cf",
+      "bytes": 674168,
+      "frames": 198,
+      "duration_seconds": 3.3,
+      "source_start_seconds": 124.9,
+      "source_end_seconds": 128.2,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.07229349753903182,
+      "max_reference_p90_pixels": 0.2936347908607002
+    },
+    {
+      "path": "approach/view03.mp4",
+      "sha256": "a361669aab29b86951f888284d9edab060a9b118dd15e38fc2aa5b79b2b1ec90",
+      "bytes": 636450,
+      "frames": 336,
+      "duration_seconds": 5.6,
+      "source_start_seconds": 181.1,
+      "source_end_seconds": 186.7,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.08357166519400348,
+      "max_reference_p90_pixels": 0.23876292005349525
+    },
+    {
+      "path": "replay/view03.mp4",
+      "sha256": "87750da18f3efbd401b27fcf91a27c895ee298790152c84f224c718d8f06affc",
+      "bytes": 1130326,
+      "frames": 234,
+      "duration_seconds": 3.9,
+      "source_start_seconds": 215.8,
+      "source_end_seconds": 219.7,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.08654836911033689,
+      "max_reference_p90_pixels": 0.27366941016834323
+    },
+    {
+      "path": "approach/view04.mp4",
+      "sha256": "f57fc623d469c8282af26494e41a177a82c896ae243cbb2690126110d6a9fb20",
+      "bytes": 660260,
+      "frames": 312,
+      "duration_seconds": 5.2,
+      "source_start_seconds": 253.1,
+      "source_end_seconds": 258.3,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.02565768897229705,
+      "max_reference_p90_pixels": 0.14275572327588862
+    },
+    {
+      "path": "replay/view04.mp4",
+      "sha256": "30ea90fb9b2936380541b1182f3048f5d27b569b6d9c38936589c444ebae72d2",
+      "bytes": 1096359,
+      "frames": 234,
+      "duration_seconds": 3.9,
+      "source_start_seconds": 260.2,
+      "source_end_seconds": 264.1,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.36090140670887444,
+      "max_reference_p90_pixels": 0.6233336465571632
+    },
+    {
+      "path": "approach/view05.mp4",
+      "sha256": "5d4b014191dcdb2123dcca35e653999aa328c156fb3e4ab4309ae573db079361",
+      "bytes": 454463,
+      "frames": 210,
+      "duration_seconds": 3.5,
+      "source_start_seconds": 303.9,
+      "source_end_seconds": 307.4,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.042484692938088806,
+      "max_reference_p90_pixels": 0.14696995822897907
+    },
+    {
+      "path": "replay/view05.mp4",
+      "sha256": "55594dc083436ca2aa703997550402dd707e20169aa8cbfc82010c0ddc44b932",
+      "bytes": 1112462,
+      "frames": 228,
+      "duration_seconds": 3.8,
+      "source_start_seconds": 309.4,
+      "source_end_seconds": 313.2,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.20041388459516007,
+      "max_reference_p90_pixels": 0.45122735605662895
+    },
+    {
+      "path": "approach/view06.mp4",
+      "sha256": "40e1aebba2f6f88593aba016238a7486a28cc9e01cd1b374acc510c64a204829",
+      "bytes": 837561,
+      "frames": 282,
+      "duration_seconds": 4.7,
+      "source_start_seconds": 360.4,
+      "source_end_seconds": 365.1,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.03688050579028215,
+      "max_reference_p90_pixels": 0.14653077312075766
+    },
+    {
+      "path": "replay/view06.mp4",
+      "sha256": "7cd0d2cfc44002e632115d01134650a7b5d46179bad528339dd0f44fc7d52a32",
+      "bytes": 994358,
+      "frames": 228,
+      "duration_seconds": 3.8,
+      "source_start_seconds": 367.0,
+      "source_end_seconds": 370.8,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.2771109175370267,
+      "max_reference_p90_pixels": 0.5072034495071321
+    },
+    {
+      "path": "approach/view07.mp4",
+      "sha256": "0949bc9e2d8dad2d8034afb506ca0f21a357d19af75e6f83c9e33dc855d7b7b1",
+      "bytes": 676011,
+      "frames": 282,
+      "duration_seconds": 4.7,
+      "source_start_seconds": 398.8,
+      "source_end_seconds": 403.5,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.00015028164370416418,
+      "max_reference_p90_pixels": 0.010394609144169984
+    },
+    {
+      "path": "replay/view07.mp4",
+      "sha256": "6bd5cce0a7a604b1714c05d7aeb1fe4aa12e66a70ed526671a79bdc82beac549",
+      "bytes": 833986,
+      "frames": 228,
+      "duration_seconds": 3.8,
+      "source_start_seconds": 405.4,
+      "source_end_seconds": 409.2,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.2454642665981146,
+      "max_reference_p90_pixels": 0.5121512821391987
+    },
+    {
+      "path": "approach/view08.mp4",
+      "sha256": "2fbafaf185ac55ab45fa574fd051217a70bb8a2cb946517b85716b961e59c31b",
+      "bytes": 323621,
+      "frames": 216,
+      "duration_seconds": 3.6,
+      "source_start_seconds": 437.1,
+      "source_end_seconds": 440.7,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.00012670568373974808,
+      "max_reference_p90_pixels": 0.0075616773857318745
+    },
+    {
+      "path": "replay/view08.mp4",
+      "sha256": "f458967c8266c4556e427b50b2183b88b4849c09978358efc00131f66c2302da",
+      "bytes": 815800,
+      "frames": 228,
+      "duration_seconds": 3.8,
+      "source_start_seconds": 442.7,
+      "source_end_seconds": 446.5,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.21562093807796662,
+      "max_reference_p90_pixels": 0.4448523409060875
+    },
+    {
+      "path": "approach/view09.mp4",
+      "sha256": "11a3e620344ff70150f933ee8c3a83b0b11f657ce8e8d8e828da4794a262df04",
+      "bytes": 359831,
+      "frames": 228,
+      "duration_seconds": 3.8,
+      "source_start_seconds": 471.1,
+      "source_end_seconds": 474.9,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.0,
+      "max_reference_p90_pixels": 0.0012604905046425404
+    },
+    {
+      "path": "replay/view09.mp4",
+      "sha256": "c3ce6f1820620873aaff880c768785be158fa3eb3a215201d2107cc5dd3c2676",
+      "bytes": 890157,
+      "frames": 228,
+      "duration_seconds": 3.8,
+      "source_start_seconds": 476.9,
+      "source_end_seconds": 480.7,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.1792840099601446,
+      "max_reference_p90_pixels": 0.4604813699085738
+    },
+    {
+      "path": "approach/view10.mp4",
+      "sha256": "b7d47f016e900a261460746deb8d74437f5c86311b2f6126cc4ca1f3bfbff9c6",
+      "bytes": 414856,
+      "frames": 168,
+      "duration_seconds": 2.8,
+      "source_start_seconds": 500.0,
+      "source_end_seconds": 502.8,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.0009850611311552997,
+      "max_reference_p90_pixels": 0.043950980013101174
+    },
+    {
+      "path": "replay/view10.mp4",
+      "sha256": "2fa25fb9f5ba2cadeb25471a427ea0d320945eba796c9484f51037eb2618010b",
+      "bytes": 961163,
+      "frames": 234,
+      "duration_seconds": 3.9,
+      "source_start_seconds": 504.7,
+      "source_end_seconds": 508.6,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.3485010341823403,
+      "max_reference_p90_pixels": 0.6667497084213316
+    },
+    {
+      "path": "approach/view11.mp4",
+      "sha256": "fe88fda5467afb6241ab7cc92f28d578e4b34b67c7963e79e71572364c6cfe28",
+      "bytes": 867367,
+      "frames": 252,
+      "duration_seconds": 4.2,
+      "source_start_seconds": 525.1,
+      "source_end_seconds": 529.3,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.024569476134234103,
+      "max_reference_p90_pixels": 0.10382346362333401
+    },
+    {
+      "path": "replay/view11.mp4",
+      "sha256": "80d68cab530f70e054b0183293eff15cd8db8e987f04ddab3012d903e16bd933",
+      "bytes": 930042,
+      "frames": 234,
+      "duration_seconds": 3.9,
+      "source_start_seconds": 531.2,
+      "source_end_seconds": 535.1,
+      "replay_menu_frames": 0,
+      "reference_checks": 5,
+      "max_reference_median_pixels": 0.3221453547020884,
+      "max_reference_p90_pixels": 0.6715886239446638
+    }
+  ],
+  "limitations": [
+    "Replay controls and intervening following shots excluded.",
+    "Score/trick overlays remain in some replay frames; exclude their pixels before training.",
+    "Approach clips can contain the board. Only the selected background PNG is an empty reference.",
+    "Camera calibration, replay synchronization, and reconstruction remain to be validated.",
+    "Five sampled SIFT checks support fixed framing; they are not recovered camera poses."
+  ]
+}

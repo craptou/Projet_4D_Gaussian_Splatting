@@ -2,9 +2,11 @@
 
 ### Repetición de trucos de skate desde puntos de vista libres mediante 4D Gaussian Splatting
 
-[English](README.md) · [Español](README.es.md) · **Último corte: 26 de noviembre de 2026**
+[English](README.md) · [Español](README.es.md) · **Último corte: 3 de diciembre de 2026**
 
 **Repositorio:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Publicado el 19 de noviembre de 2026 · Rama `main`.
+
+**Datos nuevos — 3 de diciembre:** [11 pares de fondo vacío y repetición fija](docs/progress/paired-capture.es.md) recuperados de la captura con tabla de motivos. Se excluyen los intervalos de seguimiento; se verificaron 22 vídeos y 11 imágenes de fondo. [Pares grabados](docs/assets/paired-capture-1.jpg). Faltan la calibración, la sincronización y la cobertura aérea antes del experimento de aprender primero el entorno.
 
 ¿Puede una única repetición guardada de un truco de skate, grabada desde varios puntos de vista móviles, convertirse en una representación 3D dinámica que permita generar vistas nuevas?
 

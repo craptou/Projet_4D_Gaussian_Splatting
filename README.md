@@ -2,9 +2,11 @@
 
 ### Free-Viewpoint Replay of Skate Tricks using 4D Gaussian Splatting
 
-[English](README.md) · [Español](README.es.md) · **Latest checkpoint: 26 November 2026**
+[English](README.md) · [Español](README.es.md) · **Latest checkpoint: 3 December 2026**
 
 **Repository:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Published 19 November 2026 · Branch `main`.
+
+**New data — 3 December:** [11 empty-background / fixed-replay pairs](docs/progress/paired-capture.en.md) recovered from the new patterned-board capture. Following-camera interludes are excluded; 22 clips and 11 background images are verified. [Recorded pairs](docs/assets/paired-capture-1.jpg). Calibration, replay alignment and airborne coverage remain to be checked before the proposed background-first training experiment.
 
 Can one saved skate replay, recorded from several moving viewpoints, become a dynamic 3D representation that supports novel-view rendering?
 

@@ -1,0 +1,18 @@
+{
+  "source": "ScreenRecording_12-03-2026 11-04-13_1.mp4",
+  "source_sha256": "94d3add35fb46906d096daaad9883facebdf8ab507f113449506c20c3ae16cbb",
+  "review": "Camera: Fixed menus and 2 FPS contact sheets reviewed visually. Ranges below bracket stable passages; they are refined against the empty reference at 10 FPS. Approach passages may contain the arriving board; only the selected still is an empty background.",
+  "pairs": [
+    {"id": "view01", "background_time": 34.0, "approach": [32.9, 38.6], "replay": [51.0, 55.0]},
+    {"id": "view02", "background_time": 103.0, "approach": [102.2, 107.1], "replay": [124.8, 128.3]},
+    {"id": "view03", "background_time": 182.0, "approach": [181.0, 187.1], "replay": [215.7, 219.8]},
+    {"id": "view04", "background_time": 254.0, "approach": [253.0, 258.6], "replay": [259.5, 264.2]},
+    {"id": "view05", "background_time": 304.5, "approach": [303.8, 307.7], "replay": [308.8, 313.3]},
+    {"id": "view06", "background_time": 361.0, "approach": [360.3, 365.2], "replay": [366.5, 370.9]},
+    {"id": "view07", "background_time": 399.5, "approach": [398.7, 403.6], "replay": [405.0, 409.3]},
+    {"id": "view08", "background_time": 437.5, "approach": [437.0, 441.2], "replay": [442.1, 446.6]},
+    {"id": "view09", "background_time": 471.5, "approach": [471.0, 475.1], "replay": [476.4, 480.8]},
+    {"id": "view10", "background_time": 500.5, "approach": [499.9, 503.1], "replay": [504.4, 508.7]},
+    {"id": "view11", "background_time": 525.5, "approach": [525.0, 529.6], "replay": [531.0, 535.2]}
+  ]
+}
