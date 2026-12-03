@@ -6,6 +6,8 @@
 
 **Repositorio:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Publicado el 19 de noviembre de 2026 · Rama `main`.
 
+**Material del oral — 3 de diciembre:** [8 diapositivas inglesas / PDF](presentations/oral-2026-12-03.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.en.pptx) · [Guion inglés](presentations/oral-2026-12-03.script.en.pdf) · [Ficha francesa](presentations/oral-2026-12-03.revision.fr.pdf). Unos 6 min 10 s, con resultados estáticos actuales y el [primer ensayo temporal incompleto](docs/progress/urgent-temporal.es.md). Se entrenó la red 4DGS solo para la tabla en cinco instantes; todavía no recupera un flip fiel.
+
 **Densificación completada — 3 de diciembre:** [experimento controlado y resultados](docs/progress/background-densification.es.md). Mismo presupuesto de 90.000 pasos; fondo de 3.336→20.000 puntos, tabla de 1.101. El PSNR vacío reservado mejora 16,47→22,30 dB; la tabla congelada muestra menos duplicación y disminuye el error del cambio con/sin tabla. [Grabación / población fija / densificada](docs/assets/background-densification-board.jpg). Persisten defectos; es un instante estático, no reconstrucción 4D animada.
 
 **Ensayo estático largo completado — 3 de diciembre:** [resultados revisados](docs/progress/background-duration.es.md) · [comando y seguimiento](docs/long-background-training.md). El autor ejecutó 30.000 pasos por etapa, 90.000 en total, en unos 9 min 25 s. Mejora el entorno, pero se estanca la máscara de tabla congelada; el control largo sin congelación es mejor en esa región. Persisten artefactos en la caja ampliada. [Comparación de tabla](docs/assets/background-duration-board.jpg). La animación temporal será una etapa posterior.

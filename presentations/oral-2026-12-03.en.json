@@ -1,0 +1,115 @@
+{
+  "slides": [
+    {
+      "title": "From replay videos to a moving 3D scene",
+      "seconds": 25,
+      "kind": "overview",
+      "notes": "My goal is to reconstruct a skate trick so I can choose both a viewpoint and a moment in time. I first tested the pipeline on a controlled kitchen dataset. I then recorded my own True Skate replay from several viewpoints. I will explain the reconstruction, then show how the data and experiments evolved."
+    },
+    {
+      "title": "Recovering cameras from image features",
+      "seconds": 50,
+      "kind": "cameras",
+      "notes": "The game does not provide camera positions. I match distinctive details in the static background across images. Structure from Motion estimates camera rotations, translations and sparse 3D points. Bundle adjustment jointly reduces reprojection error. The pinhole model projects a world point into image pixels. A low background error is useful, but does not guarantee correct skateboard geometry. I localize the reserved camera separately against the fixed training map."
+    },
+    {
+      "title": "How Gaussian Splatting learns a scene",
+      "seconds": 55,
+      "kind": "gaussians",
+      "notes": "The scene is represented by many soft three-dimensional ellipsoids called Gaussians. Each has a center, scale, rotation, opacity and color. Rendering projects them into the image and blends their contributions in depth order. We compare that rendering with the recorded image, then use gradients to update the parameters. Densification adds or splits Gaussians where more detail is needed. These are scene parameters, not manually placed image pixels."
+    },
+    {
+      "title": "Adding time: keep the environment stable",
+      "seconds": 45,
+      "kind": "time",
+      "notes": "A static reconstruction represents one instant. To add motion, the 4DGaussians deformation network predicts changes to Gaussian positions, scales and rotations as a function of time. My current experiment learns the empty environment first and freezes it. Only the skateboard receives temporal deformation. The authors network is used with a smaller grid and anchoring at the reference instant. This is an adapted experiment, not the full original training recipe."
+    },
+    {
+      "title": "Data acquisition: following to fixed cameras",
+      "seconds": 50,
+      "kind": "data",
+      "notes": "My first recordings used following cameras, which made camera recovery harder. I then recorded fixed views of the same replay, with the controls hidden. The new capture also has empty-background references and a patterned board. I extracted eleven view pairs and removed intervening following-camera shots. The current static experiment retains six training cameras, with one reserved viewpoint. Other views failed geometric checks. Background subtraction gives candidate masks, but can lose thin or dark board regions."
+    },
+    {
+      "title": "Reference test: the kitchen scene",
+      "seconds": 35,
+      "kind": "kitchen",
+      "notes": "The downloaded DyNeRF kitchen scene provides synchronized multi-camera videos and calibration. Our small trained example produces a recognizable scene and motion. This confirms that the reconstruction tools can run in our environment. It does not prove that my own data will work equally well: capture quality, camera estimation and training settings differ. I use the kitchen as a reference test, not a directly comparable benchmark."
+    },
+    {
+      "title": "Own data: a better static starting point",
+      "seconds": 55,
+      "kind": "static",
+      "notes": "I first learned one airborne instant and separated the background from the board. Longer training improved the environment, but left artifacts. I then allowed the background to grow from three thousand three hundred and thirty-six to twenty thousand Gaussians, keeping the actor at eleven hundred and one. At equal iteration budgets, the reserved empty-view PSNR improved from sixteen point five to twenty-two point three decibels. The board also looks less doubled. I compare images and several regions because PSNR measures pixel error, not physical shape."
+    },
+    {
+      "title": "First temporal trial and remaining limits",
+      "seconds": 55,
+      "kind": "temporal",
+      "notes": "The latest short trial uses thirty training images: six cameras at five instants. The reserved camera provides five comparison images. I trained the deformation network for three thousand steps while keeping the background and reference board parameters fixed. Mean candidate-mask PSNR is 16.3 decibels, compared with 15.2 for the static control. However, the flip is still incorrect: two instants improve, while the start and end do not. This is an incomplete temporal result. Intermediate-time rendering has no ground truth here. Precise rotation measurement and physical point tracking remain future work."
+    }
+  ],
+  "temporal_metrics": [
+    {
+      "time": 0.0,
+      "relative_seconds": -0.85,
+      "temporal": {
+        "full_psnr_db": 22.21540069580078,
+        "mask_psnr_db": 13.462414741516113
+      },
+      "static_control": {
+        "full_psnr_db": 22.24698257446289,
+        "mask_psnr_db": 13.561759948730469
+      }
+    },
+    {
+      "time": 0.25,
+      "relative_seconds": -0.65,
+      "temporal": {
+        "full_psnr_db": 22.225942611694336,
+        "mask_psnr_db": 14.418882369995117
+      },
+      "static_control": {
+        "full_psnr_db": 22.144569396972656,
+        "mask_psnr_db": 11.201047897338867
+      }
+    },
+    {
+      "time": 0.5,
+      "relative_seconds": -0.45,
+      "temporal": {
+        "full_psnr_db": 22.225122451782227,
+        "mask_psnr_db": 17.06285858154297
+      },
+      "static_control": {
+        "full_psnr_db": 22.202003479003906,
+        "mask_psnr_db": 12.711276054382324
+      }
+    },
+    {
+      "time": 0.75,
+      "relative_seconds": -0.25,
+      "temporal": {
+        "full_psnr_db": 22.303058624267578,
+        "mask_psnr_db": 23.670873641967773
+      },
+      "static_control": {
+        "full_psnr_db": 22.303058624267578,
+        "mask_psnr_db": 23.670873641967773
+      }
+    },
+    {
+      "time": 1.0,
+      "relative_seconds": -0.05,
+      "temporal": {
+        "full_psnr_db": 22.056865692138672,
+        "mask_psnr_db": 12.796345710754395
+      },
+      "static_control": {
+        "full_psnr_db": 22.229183197021484,
+        "mask_psnr_db": 14.736471176147461
+      }
+    }
+  ],
+  "duration_seconds": 370
+}

@@ -6,6 +6,8 @@
 
 **Repository:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Published 19 November 2026 · Branch `main`.
 
+**Oral package — 3 December:** [8 English slides / PDF](presentations/oral-2026-12-03.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.en.pptx) · [English oral script](presentations/oral-2026-12-03.script.en.pdf) · [French one-page revision](presentations/oral-2026-12-03.revision.fr.pdf). About 6 min 10 s, with current static results and the [first, incomplete temporal trial](docs/progress/urgent-temporal.en.md). The actor-only 4DGS network was trained at five instants; it does not yet recover a faithful flip.
+
 **Background densification completed — 3 December:** [controlled experiment and results](docs/progress/background-densification.en.md). Same 90,000-step budget; background grows 3,336→20,000 points, actor stays at 1,101. Reserved empty-view PSNR improves 16.47→22.30 dB; the frozen board looks less doubled and its with/without-board change error decreases. [Recorded / fixed-count / densified board](docs/assets/background-densification-board.jpg). Visible defects remain; this is one static instant, not animated 4D reconstruction.
 
 **Longer static run completed — 3 December:** [reviewed results](docs/progress/background-duration.en.md) · [command and monitoring](docs/long-background-training.md). The owner ran 30,000 steps per phase, 90,000 total, in about 9 min 25 s. The environment improves, but the frozen-board mask score stagnates; the long unfrozen control is better there. Enlarged-region artifacts remain. [Recorded / short / long comparisons](docs/assets/background-duration-board.jpg). Temporal board animation remains a later stage.

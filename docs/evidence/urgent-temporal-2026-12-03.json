@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-03",
+  "training_images": 30,
+  "training_cameras": [
+    "view01",
+    "view02",
+    "view03",
+    "view08",
+    "view09",
+    "view10"
+  ],
+  "validation_camera": "view11",
+  "validation_images": 5,
+  "steps": 3000,
+  "canonical_time": 0.75,
+  "upstream_network": "third_party/4DGaussians/scene/deformation.py:deform_network",
+  "grid_resolution": [
+    32,
+    32,
+    32,
+    5
+  ],
+  "multires": [
+    1,
+    2
+  ],
+  "background_unchanged": true,
+  "actor_reference_unchanged": true,
+  "anchor_max_error": 0.0,
+  "metrics": [
+    {
+      "time": 0.0,
+      "relative_seconds": -0.85,
+      "temporal": {
+        "full_psnr_db": 22.21540069580078,
+        "mask_psnr_db": 13.462414741516113
+      },
+      "static_control": {
+        "full_psnr_db": 22.24698257446289,
+        "mask_psnr_db": 13.561759948730469
+      }
+    },
+    {
+      "time": 0.25,
+      "relative_seconds": -0.65,
+      "temporal": {
+        "full_psnr_db": 22.225942611694336,
+        "mask_psnr_db": 14.418882369995117
+      },
+      "static_control": {
+        "full_psnr_db": 22.144569396972656,
+        "mask_psnr_db": 11.201047897338867
+      }
+    },
+    {
+      "time": 0.5,
+      "relative_seconds": -0.45,
+      "temporal": {
+        "full_psnr_db": 22.225122451782227,
+        "mask_psnr_db": 17.06285858154297
+      },
+      "static_control": {
+        "full_psnr_db": 22.202003479003906,
+        "mask_psnr_db": 12.711276054382324
+      }
+    },
+    {
+      "time": 0.75,
+      "relative_seconds": -0.25,
+      "temporal": {
+        "full_psnr_db": 22.303058624267578,
+        "mask_psnr_db": 23.670873641967773
+      },
+      "static_control": {
+        "full_psnr_db": 22.303058624267578,
+        "mask_psnr_db": 23.670873641967773
+      }
+    },
+    {
+      "time": 1.0,
+      "relative_seconds": -0.05,
+      "temporal": {
+        "full_psnr_db": 22.056865692138672,
+        "mask_psnr_db": 12.796345710754395
+      },
+      "static_control": {
+        "full_psnr_db": 22.229183197021484,
+        "mask_psnr_db": 14.736471176147461
+      }
+    }
+  ],
+  "history": [
+    {
+      "step": 250,
+      "loss": 0.042495131492614746,
+      "elapsed_seconds": 6.799861311999997
+    },
+    {
+      "step": 500,
+      "loss": 0.010914777405560017,
+      "elapsed_seconds": 13.724886044999998
+    },
+    {
+      "step": 750,
+      "loss": 0.040199704468250275,
+      "elapsed_seconds": 19.866071815999994
+    },
+    {
+      "step": 1000,
+      "loss": 0.04676010459661484,
+      "elapsed_seconds": 26.219188765000006
+    },
+    {
+      "step": 1250,
+      "loss": 0.009251559153199196,
+      "elapsed_seconds": 32.868497645
+    },
+    {
+      "step": 1500,
+      "loss": 0.010914777405560017,
+      "elapsed_seconds": 39.795793153
+    },
+    {
+      "step": 1750,
+      "loss": 0.0427384115755558,
+      "elapsed_seconds": 46.361909703
+    },
+    {
+      "step": 2000,
+      "loss": 0.04158977046608925,
+      "elapsed_seconds": 53.679824147
+    },
+    {
+      "step": 2250,
+      "loss": 0.03817148506641388,
+      "elapsed_seconds": 61.128546236
+    },
+    {
+      "step": 2500,
+      "loss": 0.03738086670637131,
+      "elapsed_seconds": 67.61952742900002
+    },
+    {
+      "step": 2750,
+      "loss": 0.03013479895889759,
+      "elapsed_seconds": 74.92279678899999
+    },
+    {
+      "step": 3000,
+      "loss": 0.009783427231013775,
+      "elapsed_seconds": 82.27742498999999
+    }
+  ],
+  "elapsed_seconds": 86.45155434200001,
+  "limitations": "Urgent small-grid pilot, five supervised times, approximate synchronization/masks. Only actor xyz/scale/quaternion deform; reference appearance and background are frozen. Canonical anchoring adapts the upstream deformation. Rasterization uses coarse after explicit deformation to avoid applying it twice. Interpolation has no target ground truth; no rigid tracking or rotation measurement claim.",
+  "run": "outputs/urgent-temporal-2026-12-03-r1",
+  "interpretation": "Incomplete temporal reconstruction: improves candidate-mask PSNR at two non-reference instants; start/end are worse than the static control. Visual board shape and full flip remain incorrect. Canonical time is anchored exactly; background and reference actor unchanged."
+}
