@@ -12,6 +12,12 @@
 
 *Slowed-down comparison at 17 observed instants after 30,000 temporal training steps. The background stays frozen. The board moves but still fragments during the flip; this is an incomplete reconstruction. [Results and limitations](docs/progress/long-temporal.en.md).*
 
+**New virtual viewpoints — moving camera, frozen time versus moving time**
+
+![A virtual camera moves through the reconstructed True Skate scene: time is frozen on the left and advances on the right](docs/assets/virtual-camera-comparison.gif)
+
+*Both panels use the same new 3D camera path. Left: one frozen instant. Right: time advances through the replay. Action crop; reconstruction defects remain visible. These poses have no recorded ground-truth images. [Comparison MP4](docs/assets/virtual-camera-comparison.mp4) · Full-frame videos: [frozen instant](docs/assets/virtual-camera-static.mp4), [moving time](docs/assets/virtual-camera-motion.mp4).*
+
 **Long temporal run reviewed — 3 December:** [results](docs/progress/long-temporal.en.md) · [slow observed-time comparison](docs/assets/long-temporal-observed.gif). The owner completed 30,000 actor-only deformation steps on 17 instants with a frozen background. Motion is learned, but the board fragments and the flip remains incorrect. [Updated oral PDF](presentations/oral-2026-12-03.final.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.final.en.pptx) · [English script](presentations/oral-2026-12-03.final.script.en.pdf) · [French revision](presentations/oral-2026-12-03.final.revision.fr.pdf). Previous oral versions are preserved below.
 
 **Oral package — 3 December:** [8 English slides / PDF](presentations/oral-2026-12-03.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.en.pptx) · [English oral script](presentations/oral-2026-12-03.script.en.pdf) · [French one-page revision](presentations/oral-2026-12-03.revision.fr.pdf). About 6 min 10 s, with current static results and the [first, incomplete temporal trial](docs/progress/urgent-temporal.en.md). The actor-only 4DGS network was trained at five instants; it does not yet recover a faithful flip.

@@ -12,6 +12,12 @@
 
 *Comparación ralentizada de 17 instantes observados tras 30.000 pasos temporales. El fondo permanece congelado. La tabla se mueve, pero todavía se fragmenta durante el giro; es una reconstrucción incompleta. [Resultados y límites](docs/progress/long-temporal.es.md).*
 
+**Nuevos puntos de vista virtuales — cámara móvil, tiempo fijo frente a tiempo variable**
+
+![Una cámara virtual se mueve por la escena reconstruida: tiempo fijo a la izquierda y tiempo variable a la derecha](docs/assets/virtual-camera-comparison.gif)
+
+*Ambos paneles usan el mismo nuevo recorrido de cámara 3D. Izquierda: un instante congelado. Derecha: avanza la repetición. Recorte de la acción; persisten defectos visibles. No hay imágenes reales de referencia para estas poses. [MP4 comparativo](docs/assets/virtual-camera-comparison.mp4) · Vídeos completos: [instante fijo](docs/assets/virtual-camera-static.mp4), [tiempo variable](docs/assets/virtual-camera-motion.mp4).*
+
 **Ensayo temporal largo revisado — 3 de diciembre:** [resultados](docs/progress/long-temporal.es.md) · [comparación lenta](docs/assets/long-temporal-observed.gif). El autor completó 30.000 pasos en 17 instantes con fondo congelado. Se aprende movimiento, pero la tabla se fragmenta y el flip sigue incorrecto. [PDF actualizado](presentations/oral-2026-12-03.final.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.final.en.pptx) · [Guion inglés](presentations/oral-2026-12-03.final.script.en.pdf) · [Ficha francesa](presentations/oral-2026-12-03.final.revision.fr.pdf). Se conservan las versiones anteriores.
 
 **Material del oral — 3 de diciembre:** [8 diapositivas inglesas / PDF](presentations/oral-2026-12-03.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.en.pptx) · [Guion inglés](presentations/oral-2026-12-03.script.en.pdf) · [Ficha francesa](presentations/oral-2026-12-03.revision.fr.pdf). Unos 6 min 10 s, con resultados estáticos actuales y el [primer ensayo temporal incompleto](docs/progress/urgent-temporal.es.md). Se entrenó la red 4DGS solo para la tabla en cinco instantes; todavía no recupera un flip fiel.
