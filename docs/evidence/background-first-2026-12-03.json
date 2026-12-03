@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-03",
+  "experiment": "Static empty-background pretraining and true parameter freezing",
+  "source_sha256": "94d3add35fb46906d096daaad9883facebdf8ab507f113449506c20c3ae16cbb",
+  "sample_index": 3,
+  "time_relative_to_score": -0.25,
+  "training_cameras": [
+    "view01",
+    "view02",
+    "view03",
+    "view08",
+    "view09",
+    "view10"
+  ],
+  "heldout_camera": "view11",
+  "resolution": [
+    282,
+    610
+  ],
+  "world_scale": 4.0,
+  "background_gaussians": 3336,
+  "actor_gaussians": 1101,
+  "steps": {
+    "background": 2000,
+    "frozen_actor": 1500,
+    "joint_control": 1500
+  },
+  "frozen_background_hashes_before": {
+    "xyz": "f5395a033046f7115626c2de51e566f8fcaa597a71802bb350625c47f0079aef",
+    "sh": "16a5bddd80629e5666923e6ffadf48dcc0bd6636f29c079041abd81d79a416a9",
+    "scale": "c5e339fe25dab41af02b2ca8f98879329aee8bcf88033a814d17b521844978bc",
+    "rotation": "a824ab4af56a9dd240717d8f5ec80f0fcbf71247c5f2a1b3e23bd91423065631",
+    "opacity": "90bde8207eb60991ae4b17ecf0f89c3ddeb6fc98458ffe0276126d233e27c410"
+  },
+  "frozen_background_hashes_after": {
+    "xyz": "f5395a033046f7115626c2de51e566f8fcaa597a71802bb350625c47f0079aef",
+    "sh": "16a5bddd80629e5666923e6ffadf48dcc0bd6636f29c079041abd81d79a416a9",
+    "scale": "c5e339fe25dab41af02b2ca8f98879329aee8bcf88033a814d17b521844978bc",
+    "rotation": "a824ab4af56a9dd240717d8f5ec80f0fcbf71247c5f2a1b3e23bd91423065631",
+    "opacity": "90bde8207eb60991ae4b17ecf0f89c3ddeb6fc98458ffe0276126d233e27c410"
+  },
+  "frozen_background_unchanged": true,
+  "joint_background_changed": true,
+  "metrics": {
+    "view01": {
+      "split": "train",
+      "candidate_mask_pixels": 919,
+      "background_only": {
+        "full_psnr_db": 23.53301239013672,
+        "candidate_mask_psnr_db": 11.312496185302734
+      },
+      "frozen_background": {
+        "full_psnr_db": 23.754539489746094,
+        "candidate_mask_psnr_db": 24.480649948120117
+      },
+      "joint_control": {
+        "full_psnr_db": 25.19574737548828,
+        "candidate_mask_psnr_db": 22.390365600585938
+      }
+    },
+    "view02": {
+      "split": "train",
+      "candidate_mask_pixels": 329,
+      "background_only": {
+        "full_psnr_db": 22.563919067382812,
+        "candidate_mask_psnr_db": 16.15079689025879
+      },
+      "frozen_background": {
+        "full_psnr_db": 22.548336029052734,
+        "candidate_mask_psnr_db": 29.16306495666504
+      },
+      "joint_control": {
+        "full_psnr_db": 24.542034149169922,
+        "candidate_mask_psnr_db": 32.67790603637695
+      }
+    },
+    "view03": {
+      "split": "train",
+      "candidate_mask_pixels": 1753,
+      "background_only": {
+        "full_psnr_db": 19.658063888549805,
+        "candidate_mask_psnr_db": 8.22275161743164
+      },
+      "frozen_background": {
+        "full_psnr_db": 20.271469116210938,
+        "candidate_mask_psnr_db": 25.502233505249023
+      },
+      "joint_control": {
+        "full_psnr_db": 21.646568298339844,
+        "candidate_mask_psnr_db": 26.130935668945312
+      }
+    },
+    "view08": {
+      "split": "train",
+      "candidate_mask_pixels": 442,
+      "background_only": {
+        "full_psnr_db": 19.295963287353516,
+        "candidate_mask_psnr_db": 12.802715301513672
+      },
+      "frozen_background": {
+        "full_psnr_db": 19.260452270507812,
+        "candidate_mask_psnr_db": 17.3851318359375
+      },
+      "joint_control": {
+        "full_psnr_db": 19.855743408203125,
+        "candidate_mask_psnr_db": 20.430625915527344
+      }
+    },
+    "view09": {
+      "split": "train",
+      "candidate_mask_pixels": 449,
+      "background_only": {
+        "full_psnr_db": 18.37290382385254,
+        "candidate_mask_psnr_db": 8.420022964477539
+      },
+      "frozen_background": {
+        "full_psnr_db": 18.431520462036133,
+        "candidate_mask_psnr_db": 15.317184448242188
+      },
+      "joint_control": {
+        "full_psnr_db": 20.292490005493164,
+        "candidate_mask_psnr_db": 19.792644500732422
+      }
+    },
+    "view10": {
+      "split": "train",
+      "candidate_mask_pixels": 413,
+      "background_only": {
+        "full_psnr_db": 16.49348258972168,
+        "candidate_mask_psnr_db": 8.079627990722656
+      },
+      "frozen_background": {
+        "full_psnr_db": 16.541902542114258,
+        "candidate_mask_psnr_db": 21.313682556152344
+      },
+      "joint_control": {
+        "full_psnr_db": 17.782609939575195,
+        "candidate_mask_psnr_db": 16.362625122070312
+      }
+    },
+    "view11": {
+      "split": "test",
+      "candidate_mask_pixels": 271,
+      "background_only": {
+        "full_psnr_db": 13.370575904846191,
+        "candidate_mask_psnr_db": 13.976613998413086
+      },
+      "frozen_background": {
+        "full_psnr_db": 13.371106147766113,
+        "candidate_mask_psnr_db": 21.885347366333008
+      },
+      "joint_control": {
+        "full_psnr_db": 14.090883255004883,
+        "candidate_mask_psnr_db": 20.846675872802734
+      }
+    }
+  },
+  "history": [
+    {
+      "stage": "empty-background",
+      "step": 250,
+      "loss": 0.2746814787387848,
+      "elapsed_seconds": 1.1033360180000074
+    },
+    {
+      "stage": "empty-background",
+      "step": 500,
+      "loss": 0.1716061681509018,
+      "elapsed_seconds": 2.0112952050000104
+    },
+    {
+      "stage": "empty-background",
+      "step": 750,
+      "loss": 0.13237595558166504,
+      "elapsed_seconds": 2.896504407000009
+    },
+    {
+      "stage": "empty-background",
+      "step": 1000,
+      "loss": 0.07415188103914261,
+      "elapsed_seconds": 3.7769820990000085
+    },
+    {
+      "stage": "empty-background",
+      "step": 1250,
+      "loss": 0.05826403200626373,
+      "elapsed_seconds": 4.666598058000005
+    },
+    {
+      "stage": "empty-background",
+      "step": 1500,
+      "loss": 0.11645503342151642,
+      "elapsed_seconds": 5.573408791000006
+    },
+    {
+      "stage": "empty-background",
+      "step": 1750,
+      "loss": 0.06171088293194771,
+      "elapsed_seconds": 6.4132986550000055
+    },
+    {
+      "stage": "empty-background",
+      "step": 2000,
+      "loss": 0.04934133589267731,
+      "elapsed_seconds": 7.252536998000011
+    },
+    {
+      "stage": "frozen-background-plus-board",
+      "step": 250,
+      "loss": 0.0841936394572258,
+      "elapsed_seconds": 8.530969171999999
+    },
+    {
+      "stage": "frozen-background-plus-board",
+      "step": 500,
+      "loss": 0.05863488093018532,
+      "elapsed_seconds": 9.67175262500001
+    },
+    {
+      "stage": "frozen-background-plus-board",
+      "step": 750,
+      "loss": 0.12606891989707947,
+      "elapsed_seconds": 10.880630807000003
+    },
+    {
+      "stage": "frozen-background-plus-board",
+      "step": 1000,
+      "loss": 0.08296363055706024,
+      "elapsed_seconds": 12.200339762000013
+    },
+    {
+      "stage": "frozen-background-plus-board",
+      "step": 1250,
+      "loss": 0.053630828857421875,
+      "elapsed_seconds": 13.502433530000005
+    },
+    {
+      "stage": "frozen-background-plus-board",
+      "step": 1500,
+      "loss": 0.11497823894023895,
+      "elapsed_seconds": 14.79475388600001
+    },
+    {
+      "stage": "unfrozen-background-control",
+      "step": 250,
+      "loss": 0.08013588935136795,
+      "elapsed_seconds": 16.35462341099999
+    },
+    {
+      "stage": "unfrozen-background-control",
+      "step": 500,
+      "loss": 0.05164065212011337,
+      "elapsed_seconds": 17.815581816999995
+    },
+    {
+      "stage": "unfrozen-background-control",
+      "step": 750,
+      "loss": 0.1193293109536171,
+      "elapsed_seconds": 19.36501686999999
+    },
+    {
+      "stage": "unfrozen-background-control",
+      "step": 1000,
+      "loss": 0.06828087568283081,
+      "elapsed_seconds": 20.992291452000003
+    },
+    {
+      "stage": "unfrozen-background-control",
+      "step": 1250,
+      "loss": 0.042179740965366364,
+      "elapsed_seconds": 22.505300386000002
+    },
+    {
+      "stage": "unfrozen-background-control",
+      "step": 1500,
+      "loss": 0.11368227750062943,
+      "elapsed_seconds": 24.016247538000002
+    }
+  ],
+  "elapsed_seconds": 25.520652129,
+  "peak_torch_allocated_bytes": 93904896,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "limitations": "One static instant, six selected training views, approximate masks and event timing. Fixed population, degree-zero SH, no densification or deformation. Restricted coarse-renderer pilot, not full 4DGS training. Background subtraction masks are not independent ground truth. View11 near training viewpoints; no novel-time, tracking or rotation claim.",
+  "heldout_padded_mask_box_xyxy": [
+    155,
+    305,
+    201,
+    370
+  ],
+  "heldout_padded_box_psnr_db": {
+    "background_only": 21.351003761394985,
+    "frozen_background": 21.538137642286156,
+    "joint_control": 21.401184619376924
+  },
+  "geometry_gate": {
+    "sample_index": 3,
+    "time_relative_to_score": -0.25,
+    "center": [
+      -0.7055566894996296,
+      0.44255212244728914,
+      1.7341672011632578
+    ],
+    "centroid_errors": {
+      "view01": 2.6425015003048022,
+      "view02": 16.586611179422814,
+      "view03": 11.293514554301899,
+      "view05": 124.43412576271999,
+      "view08": 2.351245420803376,
+      "view09": 1.6771547489425245,
+      "view10": 0.3991126847346776
+    },
+    "selected_training_cameras": [
+      "view01",
+      "view02",
+      "view03",
+      "view08",
+      "view09",
+      "view10"
+    ],
+    "gate": "At least three training views within 20 pixels of a triangulated mask centroid, positive depth >0.2. Diagnostic proxy, not measured board surface.",
+    "passed": true,
+    "actor_seeds": 1101,
+    "background_seeds": 556,
+    "seed_radius": 0.36475158162524624
+  },
+  "interpretation": "Freezing verified exactly. Small candidate-mask advantage over joint control at one instant; blurred background and approximate geometry/masks prevent a successful reconstruction claim."
+}

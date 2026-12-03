@@ -6,6 +6,8 @@
 
 **Repository:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Published 19 November 2026 · Branch `main`.
 
+**New experiment — 3 December:** [empty-background pretraining and actual parameter freezing](docs/progress/background-first.en.md). Executed static pilot with six training views and reserved view11, plus an unfrozen control. Background tensors remain exactly unchanged in the frozen stage. Candidate-mask PSNR is 21.89 vs 20.85 dB, but the larger-box advantage is only 0.14 dB; ghosting and a blurred environment remain. [Board comparison](docs/assets/background-first-board.jpg). No temporal reconstruction is claimed.
+
 **New preparation — 3 December:** [camera estimation, approximate replay alignment and candidate masks](docs/progress/paired-preparation.en.md). Seven training cameras register; reserved view11 passes independent PnP localization against the frozen map. Five instants produce 35 training and 5 reserved images. Three weak camera poses are excluded. Masks still miss dark/thin board regions; geometric consistency and mask correction precede training.
 
 **New data — 3 December:** [11 empty-background / fixed-replay pairs](docs/progress/paired-capture.en.md) recovered from the new patterned-board capture. Following-camera interludes are excluded; 22 clips and 11 background images are verified. [Recorded pairs](docs/assets/paired-capture-1.jpg). Calibration, replay alignment and airborne coverage remain to be checked before the proposed background-first training experiment.
