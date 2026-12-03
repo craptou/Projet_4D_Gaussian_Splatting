@@ -6,6 +6,12 @@
 
 **Repositorio:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Publicado el 19 de noviembre de 2026 · Rama `main`.
 
+**Último resultado de True Skate — grabación / reconstrucción temporal / control estático**
+
+![Comparación animada de la grabación de True Skate, la reconstrucción temporal aprendida y la tabla estática de referencia](docs/assets/long-temporal-observed.gif)
+
+*Comparación ralentizada de 17 instantes observados tras 30.000 pasos temporales. El fondo permanece congelado. La tabla se mueve, pero todavía se fragmenta durante el giro; es una reconstrucción incompleta. [Resultados y límites](docs/progress/long-temporal.es.md).*
+
 **Ensayo temporal largo revisado — 3 de diciembre:** [resultados](docs/progress/long-temporal.es.md) · [comparación lenta](docs/assets/long-temporal-observed.gif). El autor completó 30.000 pasos en 17 instantes con fondo congelado. Se aprende movimiento, pero la tabla se fragmenta y el flip sigue incorrecto. [PDF actualizado](presentations/oral-2026-12-03.final.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.final.en.pptx) · [Guion inglés](presentations/oral-2026-12-03.final.script.en.pdf) · [Ficha francesa](presentations/oral-2026-12-03.final.revision.fr.pdf). Se conservan las versiones anteriores.
 
 **Material del oral — 3 de diciembre:** [8 diapositivas inglesas / PDF](presentations/oral-2026-12-03.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.en.pptx) · [Guion inglés](presentations/oral-2026-12-03.script.en.pdf) · [Ficha francesa](presentations/oral-2026-12-03.revision.fr.pdf). Unos 6 min 10 s, con resultados estáticos actuales y el [primer ensayo temporal incompleto](docs/progress/urgent-temporal.es.md). Se entrenó la red 4DGS solo para la tabla en cinco instantes; todavía no recupera un flip fiel.
