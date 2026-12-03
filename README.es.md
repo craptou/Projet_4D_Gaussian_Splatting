@@ -6,6 +6,8 @@
 
 **Repositorio:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Publicado el 19 de noviembre de 2026 · Rama `main`.
 
+**Presentación actual — 10–12 minutos:** [Diapositivas / PDF](presentations/project-story-2026-12-03.en.pdf) · [PowerPoint editable](presentations/project-story-2026-12-03.en.pptx). Dieciséis diapositivas inglesas: referencia de cocina, Gaussian Splatting y cámaras; después adquisición, máscaras, geometría, métodos alternativos, congelación/densificación, resultados temporales y nuevas vistas. Los enlaces de demostración abren las animaciones en GitHub.
+
 **Último resultado de True Skate — grabación / reconstrucción temporal / control estático**
 
 ![Comparación animada de la grabación de True Skate, la reconstrucción temporal aprendida y la tabla estática de referencia](docs/assets/long-temporal-observed.gif)

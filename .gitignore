@@ -29,3 +29,4 @@ wandb/
 .env
 environment/*lock.local*
 /*.pdf
+/presentations/private-oral-2026-12-03/
