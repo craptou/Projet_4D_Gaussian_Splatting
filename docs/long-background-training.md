@@ -16,6 +16,8 @@ The launcher reads `OptimizationParams.iterations` from the installed, pinned `t
 
 Total: **90,000 steps**. This is the agreed longer **static** experiment, before implementing temporal board training. Other settings remain those of the short pilot: 282×610, fixed Gaussian counts, degree-zero color, no densification. Only the iteration budget comes from upstream defaults; this does not apply the full upstream configuration. The separate upstream `coarse_iterations=3000` setting describes its coarse/fine training schedule and is not an additional phase in this custom static experiment.
 
+The subsequent [bounded densification experiment](progress/background-densification.en.md) uses the same launcher with `--densify-background`. That option adds background points during empty-scene learning, up to 20,000; the default command above keeps the fixed-count duration control.
+
 Each launch creates a fresh `outputs/background-duration-<UTC timestamp>/` directory. Existing results are preserved. It uses the installed WSL Ubuntu-22.04 environment and GPU; no dependencies are reinstalled.
 
 Progress includes stage and overall step counts, stage percentage, elapsed optimization time, estimated remaining stage/total time, current loss and NVIDIA GPU utilization/memory. Remaining times are estimates that adapt to measured speed; they exclude initial environment startup and may change between phases. A heartbeat appears every 15 seconds while the worker starts or runs without output. Losses on individual cameras fluctuate; averaged training PSNR at checkpoints is more suitable for judging progress.

@@ -1,7 +1,7 @@
 """Bounded static Gaussian pilot: empty scene, frozen background, joint control.
 
 Uses the pinned upstream coarse renderer with a small fixed Gaussian population.
-No deformation network or densification: this isolates freezing at one instant.
+No deformation network. Optional bounded background densification.
 """
 import argparse,hashlib,json,math,os,subprocess,sys,time
 from pathlib import Path
@@ -59,6 +59,8 @@ def main():
     parser.add_argument('--actor-steps',type=int,default=1500)
     parser.add_argument('--control-steps',type=int,default=1500)
     parser.add_argument('--progress-every',type=int,default=250)
+    parser.add_argument('--densify-background',action='store_true')
+    parser.add_argument('--max-background-points',type=int,default=20000)
     args=parser.parse_args()
     if min(args.background_steps,args.actor_steps,args.control_steps,args.progress_every)<=0:
         raise ValueError('Step counts must be positive')
@@ -80,6 +82,11 @@ def main():
     xyz=np.repeat(seed['background_xyz'],6,axis=0)
     xyz+=rng.normal(0,.015,xyz.shape)
     bg=Population(xyz*factor,np.repeat(seed['background_rgb'],6,axis=0))
+    if args.max_background_points<len(xyz):raise ValueError('Point limit below initial population')
+    densifier=None
+    if args.densify_background:
+        from background_densification import BackgroundDensifier
+        densifier=BackgroundDensifier(bg,args.max_background_points)
     actor_xyz=seed['actor_xyz']*factor
     actor_rgb=np.full((len(actor_xyz),3),.5)
     def actor():return Population(actor_xyz,actor_rgb)
@@ -103,7 +110,8 @@ def main():
     assert len(train)==6 and len(data)==7
     pipeline=SimpleNamespace(debug=False,compute_cov3D_python=False,convert_SHs_python=False)
     black=torch.zeros(3,device='cuda')
-    def draw(populations,d):return render(d['camera'],joined(*populations),pipeline,black,stage='coarse')['render']
+    def packet(populations,d):return render(d['camera'],joined(*populations),pipeline,black,stage='coarse')
+    def draw(populations,d):return packet(populations,d)['render']
     history=[];checkpoint_metrics=[];started=time.monotonic()
     completed=0;total=args.background_steps+args.actor_steps+args.control_steps
     def clock(seconds):
@@ -115,14 +123,17 @@ def main():
         for step in range(steps):
             d=train[step%len(train)]
             for opt in optimizers:opt.zero_grad(set_to_none=True)
-            pred=draw(populations,d);target=d['empty'] if empty else d['target']
+            rendered=packet(populations,d);pred=rendered['render'];target=d['empty'] if empty else d['target']
             loss=(pred-target).abs().mean()
             if not empty:loss=loss+.2*(pred[:,d['mask']]-target[:,d['mask']]).abs().mean()
             loss.backward()
+            if empty and densifier and step<15000:densifier.observe(rendered)
             for opt in optimizers:opt.step()
             with torch.no_grad():
                 for p in populations:
                     if p.scale.requires_grad:p.scale.clamp_(-8,1.5)
+            if empty and densifier and 500<=step+1<=15000 and (step+1)%100==0:
+                densifier.apply(optimizers[0],step+1)
             if (step+1)%args.progress_every==0 or step+1==steps:
                 elapsed=time.monotonic()-started
                 phase_elapsed=time.monotonic()-phase_started
@@ -200,13 +211,15 @@ def main():
     result=dict(date='2026-12-03',experiment='Static empty-background pretraining and true parameter freezing',
         source_sha256=manifest['source_sha256'],sample_index=3,time_relative_to_score=-.25,
         training_cameras=selected,heldout_camera='view11',resolution=[width,height],
-        world_scale=factor,background_gaussians=len(xyz),actor_gaussians=len(actor_xyz),
+        world_scale=factor,initial_background_gaussians=len(xyz),background_gaussians=len(bg.xyz),actor_gaussians=len(actor_xyz),
+        densification=dict(enabled=args.densify_background,max_points=args.max_background_points,
+            events=densifier.events if densifier else [],scope='Background pretraining only; disabled in both actor trials'),
         steps=dict(background=args.background_steps,frozen_actor=args.actor_steps,joint_control=args.control_steps),
         frozen_background_hashes_before=before,frozen_background_hashes_after=after,
         frozen_background_unchanged=before==after,joint_background_changed=joint_hash!=before,
         metrics=metrics,history=history,checkpoint_metrics=checkpoint_metrics,elapsed_seconds=time.monotonic()-started,
         peak_torch_allocated_bytes=torch.cuda.max_memory_allocated(),gpu=torch.cuda.get_device_name(),
-        limitations='One static instant, six selected training views, approximate masks and event timing. Fixed population, degree-zero SH, no densification or deformation. Restricted coarse-renderer pilot, not full 4DGS training. Background subtraction masks are not independent ground truth. View11 near training viewpoints; no novel-time, tracking or rotation claim.')
+        limitations='One static instant, six selected training views, approximate masks and event timing. Degree-zero SH, no temporal deformation. Optional bounded background clone/split without pruning or opacity resets; fixed actor population. Restricted coarse-renderer pilot, not full 4DGS training. Candidate masks are not ground truth. View11 near training viewpoints; no tracking or rotation claim.')
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     print('COMPLETED',json.dumps(result['metrics']['view11']),flush=True)
 

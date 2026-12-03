@@ -1,0 +1,576 @@
+{
+  "date": "2026-12-03",
+  "fixed_run": "outputs/background-duration-20261203-170015-509534Z",
+  "densified_run": "outputs/background-densification-20261203-171906-082718Z",
+  "steps": {
+    "background": 30000,
+    "frozen_actor": 30000,
+    "joint_control": 30000
+  },
+  "source_sha256": "94d3add35fb46906d096daaad9883facebdf8ab507f113449506c20c3ae16cbb",
+  "recorded_targets_identical": true,
+  "verified_images": 56,
+  "background_counts": {
+    "fixed": 3336,
+    "densified": 20000
+  },
+  "actor_count": 1101,
+  "densification": {
+    "enabled": true,
+    "max_points": 20000,
+    "events": [
+      {
+        "step": 500,
+        "before": 3336,
+        "after": 3502,
+        "cloned": 18,
+        "split": 148,
+        "max_training_screen_gradient": 0.019430967047810555
+      },
+      {
+        "step": 600,
+        "before": 3502,
+        "after": 3677,
+        "cloned": 11,
+        "split": 164,
+        "max_training_screen_gradient": 0.0580173097550869
+      },
+      {
+        "step": 700,
+        "before": 3677,
+        "after": 3860,
+        "cloned": 9,
+        "split": 174,
+        "max_training_screen_gradient": 0.030748505145311356
+      },
+      {
+        "step": 800,
+        "before": 3860,
+        "after": 4053,
+        "cloned": 11,
+        "split": 182,
+        "max_training_screen_gradient": 0.020516667515039444
+      },
+      {
+        "step": 900,
+        "before": 4053,
+        "after": 4255,
+        "cloned": 9,
+        "split": 193,
+        "max_training_screen_gradient": 0.020059915259480476
+      },
+      {
+        "step": 1000,
+        "before": 4255,
+        "after": 4467,
+        "cloned": 2,
+        "split": 210,
+        "max_training_screen_gradient": 0.009423027746379375
+      },
+      {
+        "step": 1100,
+        "before": 4467,
+        "after": 4690,
+        "cloned": 11,
+        "split": 212,
+        "max_training_screen_gradient": 0.005703128408640623
+      },
+      {
+        "step": 1200,
+        "before": 4690,
+        "after": 4924,
+        "cloned": 8,
+        "split": 226,
+        "max_training_screen_gradient": 0.00514297466725111
+      },
+      {
+        "step": 1300,
+        "before": 4924,
+        "after": 5170,
+        "cloned": 14,
+        "split": 232,
+        "max_training_screen_gradient": 0.007823255844414234
+      },
+      {
+        "step": 1400,
+        "before": 5170,
+        "after": 5428,
+        "cloned": 10,
+        "split": 248,
+        "max_training_screen_gradient": 0.008733484894037247
+      },
+      {
+        "step": 1500,
+        "before": 5428,
+        "after": 5699,
+        "cloned": 18,
+        "split": 253,
+        "max_training_screen_gradient": 0.012233728542923927
+      },
+      {
+        "step": 1600,
+        "before": 5699,
+        "after": 5983,
+        "cloned": 30,
+        "split": 254,
+        "max_training_screen_gradient": 0.0111510856077075
+      },
+      {
+        "step": 1700,
+        "before": 5983,
+        "after": 6282,
+        "cloned": 37,
+        "split": 262,
+        "max_training_screen_gradient": 0.007703745737671852
+      },
+      {
+        "step": 1800,
+        "before": 6282,
+        "after": 6596,
+        "cloned": 51,
+        "split": 263,
+        "max_training_screen_gradient": 0.005390780512243509
+      },
+      {
+        "step": 1900,
+        "before": 6596,
+        "after": 6925,
+        "cloned": 62,
+        "split": 267,
+        "max_training_screen_gradient": 0.007974154315888882
+      },
+      {
+        "step": 2000,
+        "before": 6925,
+        "after": 7271,
+        "cloned": 65,
+        "split": 281,
+        "max_training_screen_gradient": 0.006246681325137615
+      },
+      {
+        "step": 2100,
+        "before": 7271,
+        "after": 7634,
+        "cloned": 83,
+        "split": 280,
+        "max_training_screen_gradient": 0.0042307693511247635
+      },
+      {
+        "step": 2200,
+        "before": 7634,
+        "after": 8015,
+        "cloned": 94,
+        "split": 287,
+        "max_training_screen_gradient": 0.007191636599600315
+      },
+      {
+        "step": 2300,
+        "before": 8015,
+        "after": 8415,
+        "cloned": 126,
+        "split": 274,
+        "max_training_screen_gradient": 0.006000342778861523
+      },
+      {
+        "step": 2400,
+        "before": 8415,
+        "after": 8835,
+        "cloned": 129,
+        "split": 291,
+        "max_training_screen_gradient": 0.005468909628689289
+      },
+      {
+        "step": 2500,
+        "before": 8835,
+        "after": 9276,
+        "cloned": 161,
+        "split": 280,
+        "max_training_screen_gradient": 0.007147884927690029
+      },
+      {
+        "step": 2600,
+        "before": 9276,
+        "after": 9739,
+        "cloned": 146,
+        "split": 317,
+        "max_training_screen_gradient": 0.006812568288296461
+      },
+      {
+        "step": 2700,
+        "before": 9739,
+        "after": 10225,
+        "cloned": 173,
+        "split": 313,
+        "max_training_screen_gradient": 0.0057870931923389435
+      },
+      {
+        "step": 2800,
+        "before": 10225,
+        "after": 10736,
+        "cloned": 193,
+        "split": 318,
+        "max_training_screen_gradient": 0.003809400601312518
+      },
+      {
+        "step": 2900,
+        "before": 10736,
+        "after": 11272,
+        "cloned": 207,
+        "split": 329,
+        "max_training_screen_gradient": 0.0020409580320119858
+      },
+      {
+        "step": 3000,
+        "before": 11272,
+        "after": 11835,
+        "cloned": 228,
+        "split": 335,
+        "max_training_screen_gradient": 0.0017062135739251971
+      },
+      {
+        "step": 3100,
+        "before": 11835,
+        "after": 12426,
+        "cloned": 244,
+        "split": 347,
+        "max_training_screen_gradient": 0.0015416486421599984
+      },
+      {
+        "step": 3200,
+        "before": 12426,
+        "after": 13047,
+        "cloned": 256,
+        "split": 365,
+        "max_training_screen_gradient": 0.001412814948707819
+      },
+      {
+        "step": 3300,
+        "before": 13047,
+        "after": 13699,
+        "cloned": 285,
+        "split": 367,
+        "max_training_screen_gradient": 0.0017398125492036343
+      },
+      {
+        "step": 3400,
+        "before": 13699,
+        "after": 14383,
+        "cloned": 290,
+        "split": 394,
+        "max_training_screen_gradient": 0.0015903200255706906
+      },
+      {
+        "step": 3500,
+        "before": 14383,
+        "after": 15102,
+        "cloned": 322,
+        "split": 397,
+        "max_training_screen_gradient": 0.0017921016551554203
+      },
+      {
+        "step": 3600,
+        "before": 15102,
+        "after": 15857,
+        "cloned": 296,
+        "split": 459,
+        "max_training_screen_gradient": 0.0013014323776587844
+      },
+      {
+        "step": 3700,
+        "before": 15857,
+        "after": 16649,
+        "cloned": 334,
+        "split": 458,
+        "max_training_screen_gradient": 0.001330870552919805
+      },
+      {
+        "step": 3800,
+        "before": 16649,
+        "after": 17481,
+        "cloned": 360,
+        "split": 472,
+        "max_training_screen_gradient": 0.001064829877577722
+      },
+      {
+        "step": 3900,
+        "before": 17481,
+        "after": 18355,
+        "cloned": 395,
+        "split": 479,
+        "max_training_screen_gradient": 0.0013079156633466482
+      },
+      {
+        "step": 4000,
+        "before": 18355,
+        "after": 19272,
+        "cloned": 454,
+        "split": 463,
+        "max_training_screen_gradient": 0.0014931595651432872
+      },
+      {
+        "step": 4100,
+        "before": 19272,
+        "after": 20000,
+        "cloned": 371,
+        "split": 357,
+        "max_training_screen_gradient": 0.0010454630246385932
+      }
+    ],
+    "scope": "Background pretraining only; disabled in both actor trials"
+  },
+  "fixed_metrics": {
+    "view01": {
+      "split": "train",
+      "candidate_mask_pixels": 919,
+      "background_only": {
+        "full_psnr_db": 28.166336059570312,
+        "candidate_mask_psnr_db": 9.668577194213867
+      },
+      "frozen_background": {
+        "full_psnr_db": 29.986534118652344,
+        "candidate_mask_psnr_db": 24.611417770385742
+      },
+      "joint_control": {
+        "full_psnr_db": 31.364852905273438,
+        "candidate_mask_psnr_db": 35.512996673583984
+      }
+    },
+    "view02": {
+      "split": "train",
+      "candidate_mask_pixels": 329,
+      "background_only": {
+        "full_psnr_db": 29.793149948120117,
+        "candidate_mask_psnr_db": 14.881673812866211
+      },
+      "frozen_background": {
+        "full_psnr_db": 29.924402236938477,
+        "candidate_mask_psnr_db": 35.703277587890625
+      },
+      "joint_control": {
+        "full_psnr_db": 31.347532272338867,
+        "candidate_mask_psnr_db": 41.941436767578125
+      }
+    },
+    "view03": {
+      "split": "train",
+      "candidate_mask_pixels": 1753,
+      "background_only": {
+        "full_psnr_db": 25.00758171081543,
+        "candidate_mask_psnr_db": 8.053190231323242
+      },
+      "frozen_background": {
+        "full_psnr_db": 28.16634750366211,
+        "candidate_mask_psnr_db": 32.510704040527344
+      },
+      "joint_control": {
+        "full_psnr_db": 29.31570816040039,
+        "candidate_mask_psnr_db": 28.85441017150879
+      }
+    },
+    "view08": {
+      "split": "train",
+      "candidate_mask_pixels": 442,
+      "background_only": {
+        "full_psnr_db": 24.31682777404785,
+        "candidate_mask_psnr_db": 6.195959568023682
+      },
+      "frozen_background": {
+        "full_psnr_db": 24.941356658935547,
+        "candidate_mask_psnr_db": 26.96474838256836
+      },
+      "joint_control": {
+        "full_psnr_db": 26.337377548217773,
+        "candidate_mask_psnr_db": 38.770259857177734
+      }
+    },
+    "view09": {
+      "split": "train",
+      "candidate_mask_pixels": 449,
+      "background_only": {
+        "full_psnr_db": 26.44959259033203,
+        "candidate_mask_psnr_db": 7.774016380310059
+      },
+      "frozen_background": {
+        "full_psnr_db": 27.27234649658203,
+        "candidate_mask_psnr_db": 23.925048828125
+      },
+      "joint_control": {
+        "full_psnr_db": 28.456920623779297,
+        "candidate_mask_psnr_db": 35.90896224975586
+      }
+    },
+    "view10": {
+      "split": "train",
+      "candidate_mask_pixels": 413,
+      "background_only": {
+        "full_psnr_db": 25.719608306884766,
+        "candidate_mask_psnr_db": 5.689221382141113
+      },
+      "frozen_background": {
+        "full_psnr_db": 26.823787689208984,
+        "candidate_mask_psnr_db": 25.662158966064453
+      },
+      "joint_control": {
+        "full_psnr_db": 28.747802734375,
+        "candidate_mask_psnr_db": 37.239051818847656
+      }
+    },
+    "view11": {
+      "split": "test",
+      "candidate_mask_pixels": 271,
+      "background_only": {
+        "full_psnr_db": 16.48781967163086,
+        "candidate_mask_psnr_db": 10.48755168914795
+      },
+      "frozen_background": {
+        "full_psnr_db": 16.53217124938965,
+        "candidate_mask_psnr_db": 21.531410217285156
+      },
+      "joint_control": {
+        "full_psnr_db": 17.788055419921875,
+        "candidate_mask_psnr_db": 23.49888801574707
+      }
+    }
+  },
+  "densified_metrics": {
+    "view01": {
+      "split": "train",
+      "candidate_mask_pixels": 919,
+      "background_only": {
+        "full_psnr_db": 31.768295288085938,
+        "candidate_mask_psnr_db": 10.079756736755371
+      },
+      "frozen_background": {
+        "full_psnr_db": 37.7330436706543,
+        "candidate_mask_psnr_db": 32.009178161621094
+      },
+      "joint_control": {
+        "full_psnr_db": 39.11665725708008,
+        "candidate_mask_psnr_db": 42.061119079589844
+      }
+    },
+    "view02": {
+      "split": "train",
+      "candidate_mask_pixels": 329,
+      "background_only": {
+        "full_psnr_db": 36.990203857421875,
+        "candidate_mask_psnr_db": 15.037064552307129
+      },
+      "frozen_background": {
+        "full_psnr_db": 37.415245056152344,
+        "candidate_mask_psnr_db": 34.85517501831055
+      },
+      "joint_control": {
+        "full_psnr_db": 39.2983283996582,
+        "candidate_mask_psnr_db": 45.87544250488281
+      }
+    },
+    "view03": {
+      "split": "train",
+      "candidate_mask_pixels": 1753,
+      "background_only": {
+        "full_psnr_db": 27.675636291503906,
+        "candidate_mask_psnr_db": 8.02225399017334
+      },
+      "frozen_background": {
+        "full_psnr_db": 38.8897819519043,
+        "candidate_mask_psnr_db": 33.77127456665039
+      },
+      "joint_control": {
+        "full_psnr_db": 39.87598419189453,
+        "candidate_mask_psnr_db": 34.3862190246582
+      }
+    },
+    "view08": {
+      "split": "train",
+      "candidate_mask_pixels": 442,
+      "background_only": {
+        "full_psnr_db": 31.24262809753418,
+        "candidate_mask_psnr_db": 6.333586692810059
+      },
+      "frozen_background": {
+        "full_psnr_db": 36.56226348876953,
+        "candidate_mask_psnr_db": 30.17302703857422
+      },
+      "joint_control": {
+        "full_psnr_db": 38.61043930053711,
+        "candidate_mask_psnr_db": 44.849952697753906
+      }
+    },
+    "view09": {
+      "split": "train",
+      "candidate_mask_pixels": 449,
+      "background_only": {
+        "full_psnr_db": 31.926300048828125,
+        "candidate_mask_psnr_db": 7.281728744506836
+      },
+      "frozen_background": {
+        "full_psnr_db": 37.568782806396484,
+        "candidate_mask_psnr_db": 27.42369842529297
+      },
+      "joint_control": {
+        "full_psnr_db": 38.493038177490234,
+        "candidate_mask_psnr_db": 43.8142204284668
+      }
+    },
+    "view10": {
+      "split": "train",
+      "candidate_mask_pixels": 413,
+      "background_only": {
+        "full_psnr_db": 31.002525329589844,
+        "candidate_mask_psnr_db": 5.977080345153809
+      },
+      "frozen_background": {
+        "full_psnr_db": 36.91423034667969,
+        "candidate_mask_psnr_db": 34.258060455322266
+      },
+      "joint_control": {
+        "full_psnr_db": 37.84040832519531,
+        "candidate_mask_psnr_db": 45.579227447509766
+      }
+    },
+    "view11": {
+      "split": "test",
+      "candidate_mask_pixels": 271,
+      "background_only": {
+        "full_psnr_db": 22.248390197753906,
+        "candidate_mask_psnr_db": 12.320152282714844
+      },
+      "frozen_background": {
+        "full_psnr_db": 22.303058624267578,
+        "candidate_mask_psnr_db": 23.670873641967773
+      },
+      "joint_control": {
+        "full_psnr_db": 21.073083877563477,
+        "candidate_mask_psnr_db": 25.79010772705078
+      }
+    }
+  },
+  "heldout_additional_measures": {
+    "fixed_count": {
+      "empty_reference_psnr_db": 16.471158827828667,
+      "frozen_background_padded_box_psnr_db": 16.32521385169022,
+      "joint_control_padded_box_psnr_db": 19.2862821301688,
+      "frozen_added_change_roi_mae": 0.03743939493300107
+    },
+    "densified": {
+      "empty_reference_psnr_db": 22.297310663692684,
+      "frozen_background_padded_box_psnr_db": 23.83843687757954,
+      "joint_control_padded_box_psnr_db": 23.822152123925907,
+      "frozen_added_change_roi_mae": 0.01695499158414759
+    }
+  },
+  "heldout_box_xyxy": [
+    155,
+    305,
+    201,
+    370
+  ],
+  "elapsed_seconds": 780.3141723199999,
+  "peak_torch_allocated_bytes": 121815552,
+  "frozen_background_unchanged": true,
+  "joint_background_changed": true,
+  "tests_passed": 5,
+  "change_measure": "For frozen models only: compare (render with actor - render without actor) to (recorded replay - real empty reference). Mean absolute error on the fixed padded box. Cancels additive background-render error but retains occlusion/color and calibration effects; not a shape ground truth.",
+  "limitations": "One static instant, six selected training views, approximate masks and event timing. Degree-zero SH, no temporal deformation. Optional bounded background clone/split without pruning or opacity resets; fixed actor population. Restricted coarse-renderer pilot, not full 4DGS training. Candidate masks are not ground truth. View11 near training viewpoints; no tracking or rotation claim."
+}

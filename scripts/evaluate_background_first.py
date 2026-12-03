@@ -15,7 +15,7 @@ def main():
                             min(282,int(x.max())+16),min(610,int(y.max())+16))
     keys=['recorded','background_only','frozen_background','joint_control']
     sheet=Image.new('RGB',(4*282,610+26),'white');draw=ImageDraw.Draw(sheet)
-    detail=Image.new('RGB',(4*300,360),'white');dd=ImageDraw.Draw(detail)
+    detail=Image.new('RGB',(4*300,30+round((box[3]-box[1])*300/(box[2]-box[0]))),'white');dd=ImageDraw.Draw(detail)
     gt=np.array(Image.open(out/'view11-recorded.png'),dtype=float)/255
     boxmetrics={}
     for i,key in enumerate(keys):

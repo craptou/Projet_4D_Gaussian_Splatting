@@ -52,7 +52,7 @@ def main():
              ('Long / frozen',long,'frozen_background'),('Short / joint',short,'joint_control'),
              ('Long / joint',long,'joint_control')]
     sheet=Image.new('RGB',(5*282,636),'white');draw=ImageDraw.Draw(sheet)
-    detail=Image.new('RGB',(5*260,340),'white');dd=ImageDraw.Draw(detail)
+    detail=Image.new('RGB',(5*260,26+round((box[3]-box[1])*260/(box[2]-box[0]))),'white');dd=ImageDraw.Draw(detail)
     for col,(label,folder,key) in enumerate(columns):
         with Image.open(folder/f'view11-{key}.png') as im:
             sheet.paste(im,(col*282,26));draw.text((col*282+3,5),label,fill='black')

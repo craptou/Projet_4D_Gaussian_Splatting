@@ -1,4 +1,4 @@
-"""Windows launcher for a duration-only static Gaussian experiment with live logs."""
+"""Windows launcher for static Gaussian controls with optional bounded densification."""
 import argparse,ast
 from datetime import datetime,timezone
 import json,os
@@ -42,6 +42,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check-only',action='store_true')
     parser.add_argument('--smoke-test',action='store_true',help='Two steps per phase; verifies execution only')
+    parser.add_argument('--densify-background',action='store_true')
     args=parser.parse_args()
     if args.check_only and args.smoke_test:parser.error('Choose one check mode')
     if os.name!='nt':raise ValueError('Launch from Windows PowerShell')
@@ -55,10 +56,11 @@ def main():
     if not gate['passed']:raise ValueError('Geometry preparation did not pass')
     if shutil.disk_usage(ROOT).free<2*2**30:raise OSError('At least 2 GiB free required')
     stamp=datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%fZ')
-    folder=ROOT/'outputs'/('background-duration-'+('smoke-' if args.smoke_test else '')+stamp)
+    folder=ROOT/'outputs'/(('background-densification-' if args.densify_background else 'background-duration-')+('smoke-' if args.smoke_test else '')+stamp)
     folder.mkdir()
     state=dict(status='checking',upstream_default_steps=steps,phase_steps=2 if args.smoke_test else steps,
-        mode='static duration-only control; no temporal deformation or densification',
+        mode='static bounded background densification' if args.densify_background else 'static duration-only control',
+        background_densification=args.densify_background,
         scope='30000 is the upstream optimization budget, not all upstream default settings',
         output=str(folder))
     def status(value):
@@ -67,7 +69,7 @@ def main():
     print('\nTEST STATIQUE LONG - DECOR PUIS PLANCHE',flush=True)
     print(f'Budget par defaut lu dans le code installe : {steps:,} etapes.',flush=True)
     print(f'Trois phases de {state["phase_steps"]:,} etapes : decor, planche/decor fige, controle.',flush=True)
-    print('Memes images, resolution, nombre de gaussiennes et reglages que le test court.',flush=True)
+    print('Memes images et resolution. Densification du decor : '+('OUI, plafond 20000' if args.densify_background else 'NON'),flush=True)
     print('Ce script ne lance pas encore l animation 4D. Aucune installation de paquets.',flush=True)
     print('Dossier :',folder,flush=True)
     print('Temps restant estime apres les premieres etapes; rappels toutes les 15 secondes.',flush=True)
@@ -82,7 +84,8 @@ def main():
         live_run(['wsl','-d','Ubuntu-22.04','--','/opt/skate4d/venv/bin/python','-u',
             linux_path(ROOT/'scripts/train_background_first.py'),'--output',linux_path(folder),
             '--background-steps',str(state['phase_steps']),'--actor-steps',str(state['phase_steps']),
-            '--control-steps',str(state['phase_steps']),'--progress-every','1' if args.smoke_test else '1000'],
+            '--control-steps',str(state['phase_steps']),'--progress-every','1' if args.smoke_test else '1000']+
+            (['--densify-background'] if args.densify_background else []),
             folder/'logs/training.log','2/2 Trois phases statiques et comparaison finale',cwd=ROOT,
             timeout=43200,min_free_bytes=2*2**30)
         report=json.loads((folder/'result.json').read_text())
