@@ -6,7 +6,7 @@
 
 **Repositorio:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Publicado el 19 de noviembre de 2026 · Rama `main`.
 
-**Entrenamiento temporal largo preparado:** [comando, seguimiento y reanudación](docs/long-temporal-training.md). Preparación externa completada: 17 instantes, 102 imágenes de entrenamiento y 17 reservadas, con máscaras candidatas revisadas. Se entrenan 30.000 pasos de deformación 4DGS de tabla, manteniendo congelado el fondo densificado. Pasaron pruebas GPU y reanudación; ejecución larga pendiente del autor.
+**Ensayo temporal largo revisado — 3 de diciembre:** [resultados](docs/progress/long-temporal.es.md) · [comparación lenta](docs/assets/long-temporal-observed.gif). El autor completó 30.000 pasos en 17 instantes con fondo congelado. Se aprende movimiento, pero la tabla se fragmenta y el flip sigue incorrecto. [PDF actualizado](presentations/oral-2026-12-03.final.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.final.en.pptx) · [Guion inglés](presentations/oral-2026-12-03.final.script.en.pdf) · [Ficha francesa](presentations/oral-2026-12-03.final.revision.fr.pdf). Se conservan las versiones anteriores.
 
 **Material del oral — 3 de diciembre:** [8 diapositivas inglesas / PDF](presentations/oral-2026-12-03.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.en.pptx) · [Guion inglés](presentations/oral-2026-12-03.script.en.pdf) · [Ficha francesa](presentations/oral-2026-12-03.revision.fr.pdf). Unos 6 min 10 s, con resultados estáticos actuales y el [primer ensayo temporal incompleto](docs/progress/urgent-temporal.es.md). Se entrenó la red 4DGS solo para la tabla en cinco instantes; todavía no recupera un flip fiel.
 

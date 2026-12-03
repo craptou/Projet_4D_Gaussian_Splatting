@@ -1,0 +1,259 @@
+{
+  "slides": [
+    {
+      "title": "From replay videos to a moving 3D scene",
+      "seconds": 25,
+      "kind": "overview",
+      "notes": "My goal is to reconstruct a skate trick so I can choose both a viewpoint and a moment in time. I first tested the pipeline on a controlled kitchen dataset. I then recorded my own True Skate replay from several viewpoints. I will explain the reconstruction, then show how the data and experiments evolved."
+    },
+    {
+      "title": "Recovering cameras from image features",
+      "seconds": 50,
+      "kind": "cameras",
+      "notes": "The game does not provide camera positions. I match distinctive details in the static background across images. Structure from Motion estimates camera rotations, translations and sparse 3D points. Bundle adjustment jointly reduces reprojection error. The pinhole model projects a world point into image pixels. A low background error is useful, but does not guarantee correct skateboard geometry. I localize the reserved camera separately against the fixed training map."
+    },
+    {
+      "title": "How Gaussian Splatting learns a scene",
+      "seconds": 55,
+      "kind": "gaussians",
+      "notes": "The scene is represented by many soft three-dimensional ellipsoids called Gaussians. Each has a center, scale, rotation, opacity and color. Rendering projects them into the image and blends their contributions in depth order. We compare that rendering with the recorded image, then use gradients to update the parameters. Densification adds or splits Gaussians where more detail is needed. These are scene parameters, not manually placed image pixels."
+    },
+    {
+      "title": "Adding time: keep the environment stable",
+      "seconds": 45,
+      "kind": "time",
+      "notes": "A static reconstruction represents one instant. To add motion, the 4DGaussians deformation network predicts changes to Gaussian positions, scales and rotations as a function of time. My current experiment learns the empty environment first and freezes it. Only the skateboard receives temporal deformation. The authors network is used with a smaller grid and anchoring at the reference instant. This is an adapted experiment, not the full original training recipe."
+    },
+    {
+      "title": "Data acquisition: following to fixed cameras",
+      "seconds": 50,
+      "kind": "data",
+      "notes": "My first recordings used following cameras, which made camera recovery harder. I then recorded fixed views of the same replay, with the controls hidden. The new capture also has empty-background references and a patterned board. I extracted eleven view pairs and removed intervening following-camera shots. The current static experiment retains six training cameras, with one reserved viewpoint. Other views failed geometric checks. Background subtraction gives candidate masks, but can lose thin or dark board regions."
+    },
+    {
+      "title": "Reference test: the kitchen scene",
+      "seconds": 35,
+      "kind": "kitchen",
+      "notes": "The downloaded DyNeRF kitchen scene provides synchronized multi-camera videos and calibration. Our small trained example produces a recognizable scene and motion. This confirms that the reconstruction tools can run in our environment. It does not prove that my own data will work equally well: capture quality, camera estimation and training settings differ. I use the kitchen as a reference test, not a directly comparable benchmark."
+    },
+    {
+      "title": "Own data: a better static starting point",
+      "seconds": 55,
+      "kind": "static",
+      "notes": "I first learned one airborne instant and separated the background from the board. Longer training improved the environment, but left artifacts. I then allowed the background to grow from three thousand three hundred and thirty-six to twenty thousand Gaussians, keeping the actor at eleven hundred and one. At equal iteration budgets, the reserved empty-view PSNR improved from sixteen point five to twenty-two point three decibels. The board also looks less doubled. I compare images and several regions because PSNR measures pixel error, not physical shape."
+    },
+    {
+      "title": "Temporal reconstruction: progress and limits",
+      "seconds": 55,
+      "kind": "temporal",
+      "notes": "This trial uses 102 training images: six cameras at 17 instants. The reserved camera provides 17 comparison images. I trained the deformation network for 30,000 steps while keeping the background and reference board fixed. Mean candidate-mask PSNR is 18.4 decibels, compared with 14.4 for the static control. However, the board fragments during rotation and the end is still incorrect. Better pixel scores do not demonstrate a faithful flip. This remains an incomplete temporal result. Interpolation has no ground truth here. Physical point tracking and rotation measurement remain future work."
+    }
+  ],
+  "temporal_metrics": [
+    {
+      "time": 0.0,
+      "relative_seconds": -0.85,
+      "temporal": {
+        "full_psnr_db": 22.288427352905273,
+        "mask_psnr_db": 17.5100040435791
+      },
+      "static_control": {
+        "full_psnr_db": 22.24698257446289,
+        "mask_psnr_db": 16.599576950073242
+      }
+    },
+    {
+      "time": 0.0625,
+      "relative_seconds": -0.7999999999999999,
+      "temporal": {
+        "full_psnr_db": 22.293119430541992,
+        "mask_psnr_db": 20.213544845581055
+      },
+      "static_control": {
+        "full_psnr_db": 22.243118286132812,
+        "mask_psnr_db": 16.718021392822266
+      }
+    },
+    {
+      "time": 0.125,
+      "relative_seconds": -0.75,
+      "temporal": {
+        "full_psnr_db": 22.261810302734375,
+        "mask_psnr_db": 18.927480697631836
+      },
+      "static_control": {
+        "full_psnr_db": 22.240806579589844,
+        "mask_psnr_db": 13.908645629882812
+      }
+    },
+    {
+      "time": 0.1875,
+      "relative_seconds": -0.7,
+      "temporal": {
+        "full_psnr_db": 22.280330657958984,
+        "mask_psnr_db": 18.57476043701172
+      },
+      "static_control": {
+        "full_psnr_db": 22.211000442504883,
+        "mask_psnr_db": 12.90491008758545
+      }
+    },
+    {
+      "time": 0.25,
+      "relative_seconds": -0.65,
+      "temporal": {
+        "full_psnr_db": 22.209270477294922,
+        "mask_psnr_db": 15.611172676086426
+      },
+      "static_control": {
+        "full_psnr_db": 22.144569396972656,
+        "mask_psnr_db": 11.578161239624023
+      }
+    },
+    {
+      "time": 0.3125,
+      "relative_seconds": -0.6,
+      "temporal": {
+        "full_psnr_db": 22.18592071533203,
+        "mask_psnr_db": 13.463722229003906
+      },
+      "static_control": {
+        "full_psnr_db": 22.105714797973633,
+        "mask_psnr_db": 10.466730117797852
+      }
+    },
+    {
+      "time": 0.375,
+      "relative_seconds": -0.55,
+      "temporal": {
+        "full_psnr_db": 22.193584442138672,
+        "mask_psnr_db": 14.747077941894531
+      },
+      "static_control": {
+        "full_psnr_db": 22.19116973876953,
+        "mask_psnr_db": 11.584695816040039
+      }
+    },
+    {
+      "time": 0.4375,
+      "relative_seconds": -0.5,
+      "temporal": {
+        "full_psnr_db": 22.21073341369629,
+        "mask_psnr_db": 23.762189865112305
+      },
+      "static_control": {
+        "full_psnr_db": 22.255573272705078,
+        "mask_psnr_db": 15.156566619873047
+      }
+    },
+    {
+      "time": 0.5,
+      "relative_seconds": -0.45,
+      "temporal": {
+        "full_psnr_db": 22.214576721191406,
+        "mask_psnr_db": 21.214492797851562
+      },
+      "static_control": {
+        "full_psnr_db": 22.202003479003906,
+        "mask_psnr_db": 13.438426971435547
+      }
+    },
+    {
+      "time": 0.5625,
+      "relative_seconds": -0.4,
+      "temporal": {
+        "full_psnr_db": 22.222431182861328,
+        "mask_psnr_db": 19.056594848632812
+      },
+      "static_control": {
+        "full_psnr_db": 22.145252227783203,
+        "mask_psnr_db": 11.75035572052002
+      }
+    },
+    {
+      "time": 0.625,
+      "relative_seconds": -0.35000000000000003,
+      "temporal": {
+        "full_psnr_db": 22.20523452758789,
+        "mask_psnr_db": 18.58835220336914
+      },
+      "static_control": {
+        "full_psnr_db": 22.141803741455078,
+        "mask_psnr_db": 10.144325256347656
+      }
+    },
+    {
+      "time": 0.6875,
+      "relative_seconds": -0.30000000000000004,
+      "temporal": {
+        "full_psnr_db": 22.222259521484375,
+        "mask_psnr_db": 17.924367904663086
+      },
+      "static_control": {
+        "full_psnr_db": 22.26375961303711,
+        "mask_psnr_db": 14.399991035461426
+      }
+    },
+    {
+      "time": 0.75,
+      "relative_seconds": -0.25,
+      "temporal": {
+        "full_psnr_db": 22.303058624267578,
+        "mask_psnr_db": 23.182456970214844
+      },
+      "static_control": {
+        "full_psnr_db": 22.303058624267578,
+        "mask_psnr_db": 23.182456970214844
+      }
+    },
+    {
+      "time": 0.8125,
+      "relative_seconds": -0.20000000000000007,
+      "temporal": {
+        "full_psnr_db": 22.294719696044922,
+        "mask_psnr_db": 19.591915130615234
+      },
+      "static_control": {
+        "full_psnr_db": 22.23752212524414,
+        "mask_psnr_db": 14.593149185180664
+      }
+    },
+    {
+      "time": 0.875,
+      "relative_seconds": -0.15000000000000002,
+      "temporal": {
+        "full_psnr_db": 22.2718505859375,
+        "mask_psnr_db": 17.002214431762695
+      },
+      "static_control": {
+        "full_psnr_db": 22.2523136138916,
+        "mask_psnr_db": 15.01476764678955
+      }
+    },
+    {
+      "time": 0.9375,
+      "relative_seconds": -0.10000000000000009,
+      "temporal": {
+        "full_psnr_db": 22.28907012939453,
+        "mask_psnr_db": 17.329551696777344
+      },
+      "static_control": {
+        "full_psnr_db": 22.250057220458984,
+        "mask_psnr_db": 17.31317901611328
+      }
+    },
+    {
+      "time": 1.0,
+      "relative_seconds": -0.05,
+      "temporal": {
+        "full_psnr_db": 22.270427703857422,
+        "mask_psnr_db": 15.291130065917969
+      },
+      "static_control": {
+        "full_psnr_db": 22.229183197021484,
+        "mask_psnr_db": 15.280658721923828
+      }
+    }
+  ],
+  "duration_seconds": 370
+}

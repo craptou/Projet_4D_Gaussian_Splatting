@@ -6,7 +6,7 @@
 
 **Repository:** [craptou/Projet_4D_Gaussian_Splatting](https://github.com/craptou/Projet_4D_Gaussian_Splatting) · Published 19 November 2026 · Branch `main`.
 
-**Long temporal run ready:** [command, monitoring, checkpoints and resume](docs/long-temporal-training.md). Preparation completed separately: 17 instants, 102 training and 17 validation images, reviewed candidate masks. The launcher trains the actor-only 4DGS deformation for 30,000 steps with the densified background frozen. GPU smoke and resume checks passed; the full run awaits owner launch.
+**Long temporal run reviewed — 3 December:** [results](docs/progress/long-temporal.en.md) · [slow observed-time comparison](docs/assets/long-temporal-observed.gif). The owner completed 30,000 actor-only deformation steps on 17 instants with a frozen background. Motion is learned, but the board fragments and the flip remains incorrect. [Updated oral PDF](presentations/oral-2026-12-03.final.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.final.en.pptx) · [English script](presentations/oral-2026-12-03.final.script.en.pdf) · [French revision](presentations/oral-2026-12-03.final.revision.fr.pdf). Previous oral versions are preserved below.
 
 **Oral package — 3 December:** [8 English slides / PDF](presentations/oral-2026-12-03.en.pdf) · [PowerPoint](presentations/oral-2026-12-03.en.pptx) · [English oral script](presentations/oral-2026-12-03.script.en.pdf) · [French one-page revision](presentations/oral-2026-12-03.revision.fr.pdf). About 6 min 10 s, with current static results and the [first, incomplete temporal trial](docs/progress/urgent-temporal.en.md). The actor-only 4DGS network was trained at five instants; it does not yet recover a faithful flip.
 

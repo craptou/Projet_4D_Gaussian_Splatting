@@ -20,7 +20,7 @@ These masks are improved candidates, not semantic ground truth: some thin edges,
 .\.venv\Scripts\python.exe -u scripts/long_temporal_work.py
 ```
 
-The launcher uses the existing WSL Ubuntu-22.04 CUDA environment. It checks prepared file hashes, dimensions, masks and GPU availability without installing packages. It reads the installed upstream optimization budget: **30,000 steps**. This is one temporal phase, not three static phases. The full long run is left for the owner to launch.
+The launcher uses the existing WSL Ubuntu-22.04 CUDA environment. It checks prepared file hashes, dimensions, masks and GPU availability without installing packages. It reads the installed upstream optimization budget: **30,000 steps**. This is one temporal phase, not three static phases. The owner has completed the long run; [reviewed results and updated oral files](progress/long-temporal.en.md) are available. The board still fragments during motion.
 
 The existing densified background (20,000 Gaussians) and reference board (1,101) remain frozen. Only the official 4DGaussians deformation network learns actor position, scale and quaternion changes. A small [32,32,32,17] HexPlane grid with spatial scales [1,2] is anchored at time 0.75, which corresponds to the already trained −0.25-second reference. Appearance/opacity remain fixed. Learning rates decay exponentially from 0.0005/0.0016 to one tenth over the run. This is a controlled actor-only adaptation, not all upstream default settings.
 
@@ -68,4 +68,4 @@ La preparación ya está hecha fuera del comando: **17 instantes, 102 imágenes 
 .\.venv\Scripts\python.exe -u scripts/long_temporal_work.py
 ```
 
-Se entrenan **30.000 pasos temporales**, conservando el fondo densificado y la tabla de referencia congelados. Solo aprende la red oficial de deformación adaptada a la tabla. Se muestran progreso, tiempo estimado, pérdida y GPU; no se reinstalan dependencias. Hay checkpoints reanudables cada 2.000 pasos y también a 7.000/15.000/30.000. `--resume` continúa el presupuesto original con los mismos datos y modelos. Se comprobaron ejecución corta y reanudación; el ensayo largo queda pendiente del autor. La sincronización y las máscaras siguen siendo aproximadas y la interpolación no implica una animación fiel ni rotaciones medidas.
+Se entrenan **30.000 pasos temporales**, conservando el fondo densificado y la tabla de referencia congelados. Solo aprende la red oficial de deformación adaptada a la tabla. Se muestran progreso, tiempo estimado, pérdida y GPU; no se reinstalan dependencias. Hay checkpoints reanudables cada 2.000 pasos y también a 7.000/15.000/30.000. `--resume` continúa el presupuesto original con los mismos datos y modelos. El autor completó el ensayo largo; véanse los [resultados revisados](progress/long-temporal.es.md). La sincronización y las máscaras siguen siendo aproximadas y la interpolación no implica una animación fiel ni rotaciones medidas.

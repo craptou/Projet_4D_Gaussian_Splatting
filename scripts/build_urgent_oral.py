@@ -16,19 +16,26 @@ from presentation_functions import resolve
 
 ROOT=Path(__file__).resolve().parents[1]
 
-def build(run):
+def build(run,name='oral-2026-12-03.en'):
     register_fonts()
     report=json.loads((run/'report.json').read_text())
     temporal=float(np.mean([m['temporal']['mask_psnr_db'] for m in report['metrics']]))
     fixed=float(np.mean([m['static_control']['mask_psnr_db'] for m in report['metrics']]))
-    dest=ROOT/'presentations';name='oral-2026-12-03.en'
-    asset=dest/'oral-2026-12-03-assets';asset.mkdir(exist_ok=True)
+    dest=ROOT/'presentations';prefix=name.removesuffix('.en')
+    asset=dest/(prefix+'-assets');asset.mkdir(exist_ok=True)
     with Image.open(ROOT/'docs/assets/dynerf-quality-progression.jpg') as im:im.crop((0,26,400,326)).save(asset/'kitchen-input.jpg')
     with Image.open(ROOT/'docs/assets/4d-demo-time.gif') as im:im.convert('RGB').save(asset/'kitchen-result.jpg')
     # Preserve the complete observed-time comparison as a separate demonstrable asset.
     import shutil
     shutil.copy2(run/'observed-times.gif',asset/'temporal-observed.gif')
     shutil.copy2(run/'interpolation-unvalidated.gif',asset/'temporal-interpolation-unvalidated.gif')
+    temporal_notes=(f'This trial uses {report["training_images"]} training images: six cameras at {report["validation_images"]} instants. '
+        f'The reserved camera provides {report["validation_images"]} comparison images. I trained the deformation network for '
+        f'{report["steps"]:,} steps while keeping the background and reference board fixed. Mean candidate-mask PSNR is '
+        f'{temporal:.1f} decibels, compared with {fixed:.1f} for the static control. '
+        + ('However, the board fragments during rotation and the end is still incorrect. Better pixel scores do not demonstrate a faithful flip. '
+           if report['steps']>3000 else 'However, the flip is still incorrect: two instants improve, while the start and end do not. ')
+        +'This remains an incomplete temporal result. Interpolation has no ground truth here. Physical point tracking and rotation measurement remain future work.')
     spec=[
       dict(title='From replay videos to a moving 3D scene',seconds=25,kind='overview',
            notes='My goal is to reconstruct a skate trick so I can choose both a viewpoint and a moment in time. I first tested the pipeline on a controlled kitchen dataset. I then recorded my own True Skate replay from several viewpoints. I will explain the reconstruction, then show how the data and experiments evolved.'),
@@ -44,8 +51,8 @@ def build(run):
            notes='The downloaded DyNeRF kitchen scene provides synchronized multi-camera videos and calibration. Our small trained example produces a recognizable scene and motion. This confirms that the reconstruction tools can run in our environment. It does not prove that my own data will work equally well: capture quality, camera estimation and training settings differ. I use the kitchen as a reference test, not a directly comparable benchmark.'),
       dict(title='Own data: a better static starting point',seconds=55,kind='static',
            notes='I first learned one airborne instant and separated the background from the board. Longer training improved the environment, but left artifacts. I then allowed the background to grow from three thousand three hundred and thirty-six to twenty thousand Gaussians, keeping the actor at eleven hundred and one. At equal iteration budgets, the reserved empty-view PSNR improved from sixteen point five to twenty-two point three decibels. The board also looks less doubled. I compare images and several regions because PSNR measures pixel error, not physical shape.'),
-      dict(title='First temporal trial and remaining limits',seconds=55,kind='temporal',
-           notes=f'The latest short trial uses thirty training images: six cameras at five instants. The reserved camera provides five comparison images. I trained the deformation network for three thousand steps while keeping the background and reference board parameters fixed. Mean candidate-mask PSNR is {temporal:.1f} decibels, compared with {fixed:.1f} for the static control. However, the flip is still incorrect: two instants improve, while the start and end do not. This is an incomplete temporal result. Intermediate-time rendering has no ground truth here. Precise rotation measurement and physical point tracking remain future work.')]
+      dict(title='Temporal reconstruction: progress and limits' if report['steps']>3000 else 'First temporal trial and remaining limits',seconds=55,kind='temporal',
+           notes=temporal_notes)]
     refs={1:[dict(file='scripts/prepare_paired_geometry.py',qualname='pycolmap.incremental_mapping',kind='call',label='pycolmap.incremental_mapping()'),dict(file='scripts/localize_fixed_holdout.py',qualname='localize',label='localize() / PnP')],
           2:[dict(file='third_party/4DGaussians/gaussian_renderer/__init__.py',qualname='render',label='render()'),dict(file='scripts/background_densification.py',qualname='BackgroundDensifier.apply',label='BackgroundDensifier.apply()')],
           3:[dict(file='scripts/urgent_temporal_pilot.py',qualname='main.deformed',label='deformed()'),dict(file='third_party/4DGaussians/scene/deformation.py',qualname='deform_network.forward_dynamic',label='deform_network.forward_dynamic()')],
@@ -96,7 +103,7 @@ def build(run):
             p.text('20,000 background Gaussians; visible defects remain.',52,423,856,18)
         elif kind=='temporal':
             # One explicitly labeled instant, with preserved image aspect ratio.
-            times=[2];contact=Image.new('RGB',(3*120,220),'white')
+            times=[len(report['metrics'])//2];contact=Image.new('RGB',(3*120,220),'white')
             for row,t in enumerate(times):
                 for col,label in enumerate(['Recorded','Temporal','Static-control']):
                     with Image.open(run/f'{t:02d}-{label}.png') as im:
@@ -104,8 +111,8 @@ def build(run):
             contact.save(asset/'temporal-preview.jpg',quality=90)
             p.image(asset/'temporal-preview.jpg',52,140,525,265)
             p.text('Recorded / temporal / static, at -0.45 s',52,415,525,16,TEAL)
-            p.text('5 supervised instants',610,160,290,23)
-            p.text('3,000-step pilot',610,220,290,23)
+            p.text(f'{report["validation_images"]} supervised instants',610,160,290,23)
+            p.text(f'{report["steps"]:,}-step trial',610,220,290,23)
             p.text('Flip remains incorrect',610,285,290,20,TEAL,True)
             p.text('No rotation measurement yet',610,360,290,20,TEAL)
         functions=[resolve(r) for r in refs.get(index,[])]
@@ -119,22 +126,23 @@ def build(run):
         if index<7:script.append(PageBreak())
         pdf.showPage()
     pdf.save();prs.save(dest/(name+'.pptx'))
-    SimpleDocTemplate(str(dest/'oral-2026-12-03.script.en.pdf'),pagesize=A4).build(script)
+    SimpleDocTemplate(str(dest/(prefix+'.script.en.pdf')),pagesize=A4).build(script)
     fr=[('Objectif','Reconstruire un replay en 3D avec le temps, pour choisir une caméra et un instant.'),
         ('Caméras','SIFT trouve des détails communs du décor. SfM estime R, t et des points 3D; le bundle adjustment réduit l’erreur de reprojection. PnP retrouve la caméra réservée dans la carte figée. Une petite erreur sur le fond ne garantit pas la géométrie de la planche.'),
         ('Gaussiennes','Ellipsoïdes avec centre, taille, rotation, opacité et couleur. Projection en empreintes 2D, mélange selon la profondeur, comparaison à l’image, gradients. Densification = ajouter/diviser les points utiles.'),
         ('Données actuelles','11 paires fond vide/replay extraites; l’essai utilise 6 caméras et une vue réservée. Cette vue est proche d’autres et a déjà servi plusieurs fois à la validation.'),
         ('Résultat statique','Fond appris puis figé. 20 000 points de fond et 1 101 de planche. Densification : fond réservé 16,47 → 22,30 dB. Planche plus reconnaissable, artefacts encore présents. Le PSNR mesure une erreur de pixels, pas directement la forme.'),
-        ('Mouvement testé',f'Réseau officiel de déformation 4DGS adapté : 30 images de 6 caméras, 5 instants, 3 000 étapes. Décor et référence figés. Masque réservé : temporel {temporal:.1f} dB; statique {fixed:.1f} dB. Le flip reste incorrect : deux instants progressent, le début et la fin non. Résultat temporel incomplet, à montrer honnêtement.'),
+        ('Mouvement testé',f'Réseau officiel de déformation 4DGS adapté : {report["training_images"]} images de 6 caméras, {report["validation_images"]} instants, {report["steps"]:,} étapes. Décor et référence figés. Masque réservé : temporel {temporal:.1f} dB; statique {fixed:.1f} dB. La planche se fragmente et le flip reste incorrect : progrès de pixels, pas preuve de forme physique. Résultat temporel incomplet.'),
         ('Ce que tu ne dois pas affirmer','Pas de reconstruction physique parfaite, pas de mesure validée des rotations, pas de suivi fiable d’un point. L’interpolation entre les cinq instants n’a pas de vérité terrain.'),
         ('Priorité pour répéter','Lis une fois le script anglais, puis explique chaque diapo sans lire. Ouvre le GIF des instants observés avant l’oral; garde une capture fixe si la lecture échoue. En cas de question inconnue, distingue ce que tu as mesuré de ce qui reste une hypothèse.')]
     story=[Paragraph('Révision express — oral du projet',styles['title'])]
     for title,body in fr:story.extend([Paragraph('<b>'+escape(title)+'</b>',styles['small']),Paragraph(escape(body),styles['small'])])
-    SimpleDocTemplate(str(dest/'oral-2026-12-03.revision.fr.pdf'),pagesize=A4,topMargin=35,bottomMargin=30).build(story)
-    (dest/'oral-2026-12-03.en.json').write_text(json.dumps(dict(slides=spec,temporal_metrics=report['metrics'],duration_seconds=sum(s['seconds'] for s in spec)),indent=2)+'\n')
+    SimpleDocTemplate(str(dest/(prefix+'.revision.fr.pdf')),pagesize=A4,topMargin=35,bottomMargin=30).build(story)
+    (dest/(name+'.json')).write_text(json.dumps(dict(slides=spec,temporal_metrics=report['metrics'],duration_seconds=sum(s['seconds'] for s in spec)),indent=2)+'\n')
     print('Built 8 slides, PDF/PPTX, English script, French revision and demo GIFs')
 
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser();parser.add_argument('--run',type=Path,default=ROOT/'outputs/urgent-temporal-2026-12-03-r1')
-    build(parser.parse_args().run)
+    parser.add_argument('--name',default='oral-2026-12-03.en');args=parser.parse_args()
+    build(args.run,args.name)

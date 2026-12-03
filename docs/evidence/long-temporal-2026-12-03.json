@@ -1,0 +1,2628 @@
+{
+  "date": "2026-12-03",
+  "training_images": 102,
+  "training_cameras": [
+    "view01",
+    "view02",
+    "view03",
+    "view08",
+    "view09",
+    "view10"
+  ],
+  "validation_camera": "view11",
+  "validation_images": 17,
+  "steps": 30000,
+  "canonical_time": 0.75,
+  "source_manifest_sha256": "60f05373e6728c53250d2b66ba5457193e17f47d36604ffe0c16a6e33a16028b",
+  "reference_hashes": {
+    "background.pt": "d1de796249e87cdc93848554cb6ba8c07c8bfe8e4583e5b638c672de5d6ed086",
+    "frozen-actor.pt": "233c58037ef0826c04782ad5eced51ea9a12e6ceea2aa4871dd2e62378456cc2"
+  },
+  "resumed_from_step": 0,
+  "upstream_network": "third_party/4DGaussians/scene/deformation.py:deform_network",
+  "grid_resolution": [
+    32,
+    32,
+    32,
+    17
+  ],
+  "multires": [
+    1,
+    2
+  ],
+  "background_unchanged": true,
+  "actor_reference_unchanged": true,
+  "anchor_max_error": 0.0,
+  "metrics": [
+    {
+      "time": 0.0,
+      "relative_seconds": -0.85,
+      "temporal": {
+        "full_psnr_db": 22.288427352905273,
+        "mask_psnr_db": 17.5100040435791
+      },
+      "static_control": {
+        "full_psnr_db": 22.24698257446289,
+        "mask_psnr_db": 16.599576950073242
+      }
+    },
+    {
+      "time": 0.0625,
+      "relative_seconds": -0.7999999999999999,
+      "temporal": {
+        "full_psnr_db": 22.293119430541992,
+        "mask_psnr_db": 20.213544845581055
+      },
+      "static_control": {
+        "full_psnr_db": 22.243118286132812,
+        "mask_psnr_db": 16.718021392822266
+      }
+    },
+    {
+      "time": 0.125,
+      "relative_seconds": -0.75,
+      "temporal": {
+        "full_psnr_db": 22.261810302734375,
+        "mask_psnr_db": 18.927480697631836
+      },
+      "static_control": {
+        "full_psnr_db": 22.240806579589844,
+        "mask_psnr_db": 13.908645629882812
+      }
+    },
+    {
+      "time": 0.1875,
+      "relative_seconds": -0.7,
+      "temporal": {
+        "full_psnr_db": 22.280330657958984,
+        "mask_psnr_db": 18.57476043701172
+      },
+      "static_control": {
+        "full_psnr_db": 22.211000442504883,
+        "mask_psnr_db": 12.90491008758545
+      }
+    },
+    {
+      "time": 0.25,
+      "relative_seconds": -0.65,
+      "temporal": {
+        "full_psnr_db": 22.209270477294922,
+        "mask_psnr_db": 15.611172676086426
+      },
+      "static_control": {
+        "full_psnr_db": 22.144569396972656,
+        "mask_psnr_db": 11.578161239624023
+      }
+    },
+    {
+      "time": 0.3125,
+      "relative_seconds": -0.6,
+      "temporal": {
+        "full_psnr_db": 22.18592071533203,
+        "mask_psnr_db": 13.463722229003906
+      },
+      "static_control": {
+        "full_psnr_db": 22.105714797973633,
+        "mask_psnr_db": 10.466730117797852
+      }
+    },
+    {
+      "time": 0.375,
+      "relative_seconds": -0.55,
+      "temporal": {
+        "full_psnr_db": 22.193584442138672,
+        "mask_psnr_db": 14.747077941894531
+      },
+      "static_control": {
+        "full_psnr_db": 22.19116973876953,
+        "mask_psnr_db": 11.584695816040039
+      }
+    },
+    {
+      "time": 0.4375,
+      "relative_seconds": -0.5,
+      "temporal": {
+        "full_psnr_db": 22.21073341369629,
+        "mask_psnr_db": 23.762189865112305
+      },
+      "static_control": {
+        "full_psnr_db": 22.255573272705078,
+        "mask_psnr_db": 15.156566619873047
+      }
+    },
+    {
+      "time": 0.5,
+      "relative_seconds": -0.45,
+      "temporal": {
+        "full_psnr_db": 22.214576721191406,
+        "mask_psnr_db": 21.214492797851562
+      },
+      "static_control": {
+        "full_psnr_db": 22.202003479003906,
+        "mask_psnr_db": 13.438426971435547
+      }
+    },
+    {
+      "time": 0.5625,
+      "relative_seconds": -0.4,
+      "temporal": {
+        "full_psnr_db": 22.222431182861328,
+        "mask_psnr_db": 19.056594848632812
+      },
+      "static_control": {
+        "full_psnr_db": 22.145252227783203,
+        "mask_psnr_db": 11.75035572052002
+      }
+    },
+    {
+      "time": 0.625,
+      "relative_seconds": -0.35000000000000003,
+      "temporal": {
+        "full_psnr_db": 22.20523452758789,
+        "mask_psnr_db": 18.58835220336914
+      },
+      "static_control": {
+        "full_psnr_db": 22.141803741455078,
+        "mask_psnr_db": 10.144325256347656
+      }
+    },
+    {
+      "time": 0.6875,
+      "relative_seconds": -0.30000000000000004,
+      "temporal": {
+        "full_psnr_db": 22.222259521484375,
+        "mask_psnr_db": 17.924367904663086
+      },
+      "static_control": {
+        "full_psnr_db": 22.26375961303711,
+        "mask_psnr_db": 14.399991035461426
+      }
+    },
+    {
+      "time": 0.75,
+      "relative_seconds": -0.25,
+      "temporal": {
+        "full_psnr_db": 22.303058624267578,
+        "mask_psnr_db": 23.182456970214844
+      },
+      "static_control": {
+        "full_psnr_db": 22.303058624267578,
+        "mask_psnr_db": 23.182456970214844
+      }
+    },
+    {
+      "time": 0.8125,
+      "relative_seconds": -0.20000000000000007,
+      "temporal": {
+        "full_psnr_db": 22.294719696044922,
+        "mask_psnr_db": 19.591915130615234
+      },
+      "static_control": {
+        "full_psnr_db": 22.23752212524414,
+        "mask_psnr_db": 14.593149185180664
+      }
+    },
+    {
+      "time": 0.875,
+      "relative_seconds": -0.15000000000000002,
+      "temporal": {
+        "full_psnr_db": 22.2718505859375,
+        "mask_psnr_db": 17.002214431762695
+      },
+      "static_control": {
+        "full_psnr_db": 22.2523136138916,
+        "mask_psnr_db": 15.01476764678955
+      }
+    },
+    {
+      "time": 0.9375,
+      "relative_seconds": -0.10000000000000009,
+      "temporal": {
+        "full_psnr_db": 22.28907012939453,
+        "mask_psnr_db": 17.329551696777344
+      },
+      "static_control": {
+        "full_psnr_db": 22.250057220458984,
+        "mask_psnr_db": 17.31317901611328
+      }
+    },
+    {
+      "time": 1.0,
+      "relative_seconds": -0.05,
+      "temporal": {
+        "full_psnr_db": 22.270427703857422,
+        "mask_psnr_db": 15.291130065917969
+      },
+      "static_control": {
+        "full_psnr_db": 22.229183197021484,
+        "mask_psnr_db": 15.280658721923828
+      }
+    }
+  ],
+  "history": [
+    {
+      "step": 250,
+      "loss": 0.037848517298698425,
+      "elapsed_seconds": 7.306093580999999,
+      "eta_seconds": 869.4251361389998,
+      "gpu_percent_and_mib": "41, 697"
+    },
+    {
+      "step": 500,
+      "loss": 0.0451299250125885,
+      "elapsed_seconds": 14.038499131000002,
+      "eta_seconds": 828.2714487290001,
+      "gpu_percent_and_mib": "37, 697"
+    },
+    {
+      "step": 750,
+      "loss": 0.04824307933449745,
+      "elapsed_seconds": 20.397628763999997,
+      "eta_seconds": 795.5075217959999,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 1000,
+      "loss": 0.036354467272758484,
+      "elapsed_seconds": 26.669745847,
+      "eta_seconds": 773.4226295630001,
+      "gpu_percent_and_mib": "38, 697"
+    },
+    {
+      "step": 1250,
+      "loss": 0.042801667004823685,
+      "elapsed_seconds": 33.274788779,
+      "eta_seconds": 765.320141917,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 1500,
+      "loss": 0.027733609080314636,
+      "elapsed_seconds": 39.551538305,
+      "eta_seconds": 751.479227795,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 1750,
+      "loss": 0.03339611738920212,
+      "elapsed_seconds": 45.796852866,
+      "eta_seconds": 739.2920534082857,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 2000,
+      "loss": 0.04691264405846596,
+      "elapsed_seconds": 52.237461663,
+      "eta_seconds": 731.3244632819999,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 2250,
+      "loss": 0.0556936115026474,
+      "elapsed_seconds": 59.29292607199999,
+      "eta_seconds": 731.2794215546666,
+      "gpu_percent_and_mib": "31, 697"
+    },
+    {
+      "step": 2500,
+      "loss": 0.028079789131879807,
+      "elapsed_seconds": 66.75668386199999,
+      "eta_seconds": 734.3235224819999,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 2750,
+      "loss": 0.03545419126749039,
+      "elapsed_seconds": 74.322106161,
+      "eta_seconds": 736.4645065044544,
+      "gpu_percent_and_mib": "32, 697"
+    },
+    {
+      "step": 3000,
+      "loss": 0.009977045468986034,
+      "elapsed_seconds": 81.343169536,
+      "eta_seconds": 732.0885258239999,
+      "gpu_percent_and_mib": "33, 697"
+    },
+    {
+      "step": 3250,
+      "loss": 0.041662126779556274,
+      "elapsed_seconds": 87.902187672,
+      "eta_seconds": 723.5026216079999,
+      "gpu_percent_and_mib": "32, 697"
+    },
+    {
+      "step": 3500,
+      "loss": 0.05168570205569267,
+      "elapsed_seconds": 94.582740793,
+      "eta_seconds": 716.1264660041428,
+      "gpu_percent_and_mib": "38, 697"
+    },
+    {
+      "step": 3750,
+      "loss": 0.03754992038011551,
+      "elapsed_seconds": 101.91765310899999,
+      "eta_seconds": 713.4235717629999,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 4000,
+      "loss": 0.04068068042397499,
+      "elapsed_seconds": 109.795270999,
+      "eta_seconds": 713.6692614935,
+      "gpu_percent_and_mib": "34, 697"
+    },
+    {
+      "step": 4250,
+      "loss": 0.02924550138413906,
+      "elapsed_seconds": 117.030968962,
+      "eta_seconds": 709.0699884168235,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 4500,
+      "loss": 0.014902870170772076,
+      "elapsed_seconds": 124.011115313,
+      "eta_seconds": 702.7296534403334,
+      "gpu_percent_and_mib": "33, 697"
+    },
+    {
+      "step": 4750,
+      "loss": 0.03001902997493744,
+      "elapsed_seconds": 131.219865134,
+      "eta_seconds": 697.5371778175789,
+      "gpu_percent_and_mib": "37, 697"
+    },
+    {
+      "step": 5000,
+      "loss": 0.02915167063474655,
+      "elapsed_seconds": 138.09105075,
+      "eta_seconds": 690.45525375,
+      "gpu_percent_and_mib": "31, 697"
+    },
+    {
+      "step": 5250,
+      "loss": 0.03384589031338692,
+      "elapsed_seconds": 146.553863081,
+      "eta_seconds": 690.8967830961429,
+      "gpu_percent_and_mib": "28, 697"
+    },
+    {
+      "step": 5500,
+      "loss": 0.029353078454732895,
+      "elapsed_seconds": 153.283752593,
+      "eta_seconds": 682.8094433688182,
+      "gpu_percent_and_mib": "33, 697"
+    },
+    {
+      "step": 5750,
+      "loss": 0.03710302710533142,
+      "elapsed_seconds": 160.157507395,
+      "eta_seconds": 675.4468790136957,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 6000,
+      "loss": 0.03766898810863495,
+      "elapsed_seconds": 167.47114071800002,
+      "eta_seconds": 669.8845628720001,
+      "gpu_percent_and_mib": "33, 697"
+    },
+    {
+      "step": 6250,
+      "loss": 0.028472967445850372,
+      "elapsed_seconds": 175.371106117,
+      "eta_seconds": 666.4102032446001,
+      "gpu_percent_and_mib": "37, 697"
+    },
+    {
+      "step": 6500,
+      "loss": 0.014902870170772076,
+      "elapsed_seconds": 181.641573252,
+      "eta_seconds": 656.7041494495385,
+      "gpu_percent_and_mib": "37, 697"
+    },
+    {
+      "step": 6750,
+      "loss": 0.02577224187552929,
+      "elapsed_seconds": 188.42478171800002,
+      "eta_seconds": 649.0186925842222,
+      "gpu_percent_and_mib": "31, 697"
+    },
+    {
+      "step": 7000,
+      "loss": 0.03170787915587425,
+      "elapsed_seconds": 195.068201265,
+      "eta_seconds": 640.938375585,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 7250,
+      "loss": 0.024689536541700363,
+      "elapsed_seconds": 202.18498171000002,
+      "eta_seconds": 634.442528814138,
+      "gpu_percent_and_mib": "34, 697"
+    },
+    {
+      "step": 7500,
+      "loss": 0.030272221192717552,
+      "elapsed_seconds": 208.806677221,
+      "eta_seconds": 626.4200316629999,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 7750,
+      "loss": 0.030291743576526642,
+      "elapsed_seconds": 215.68097548400002,
+      "eta_seconds": 619.2131231637419,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 8000,
+      "loss": 0.03208783268928528,
+      "elapsed_seconds": 222.237505346,
+      "eta_seconds": 611.1531397015001,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 8250,
+      "loss": 0.042489662766456604,
+      "elapsed_seconds": 229.50214875400002,
+      "eta_seconds": 605.0511194423636,
+      "gpu_percent_and_mib": "38, 697"
+    },
+    {
+      "step": 8500,
+      "loss": 0.026371385902166367,
+      "elapsed_seconds": 236.27258428200003,
+      "eta_seconds": 597.630654360353,
+      "gpu_percent_and_mib": "31, 697"
+    },
+    {
+      "step": 8750,
+      "loss": 0.038374852389097214,
+      "elapsed_seconds": 242.828383647,
+      "eta_seconds": 589.7260745712857,
+      "gpu_percent_and_mib": "38, 697"
+    },
+    {
+      "step": 9000,
+      "loss": 0.04429761320352554,
+      "elapsed_seconds": 249.652852795,
+      "eta_seconds": 582.5233231883334,
+      "gpu_percent_and_mib": "31, 697"
+    },
+    {
+      "step": 9250,
+      "loss": 0.029364947229623795,
+      "elapsed_seconds": 256.51777554,
+      "eta_seconds": 575.4317667518918,
+      "gpu_percent_and_mib": "42, 697"
+    },
+    {
+      "step": 9500,
+      "loss": 0.0442076101899147,
+      "elapsed_seconds": 263.125212999,
+      "eta_seconds": 567.796512261,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 9750,
+      "loss": 0.02611812949180603,
+      "elapsed_seconds": 270.269014484,
+      "eta_seconds": 561.327953159077,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 10000,
+      "loss": 0.04065465182065964,
+      "elapsed_seconds": 276.56736075000003,
+      "eta_seconds": 553.1347215000001,
+      "gpu_percent_and_mib": "29, 697"
+    },
+    {
+      "step": 10250,
+      "loss": 0.04368533194065094,
+      "elapsed_seconds": 283.774593025,
+      "eta_seconds": 546.7851914384146,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 10500,
+      "loss": 0.03849014639854431,
+      "elapsed_seconds": 290.304992124,
+      "eta_seconds": 539.1378425160001,
+      "gpu_percent_and_mib": "38, 697"
+    },
+    {
+      "step": 10750,
+      "loss": 0.024445869028568268,
+      "elapsed_seconds": 296.889550567,
+      "eta_seconds": 531.6394277595116,
+      "gpu_percent_and_mib": "29, 697"
+    },
+    {
+      "step": 11000,
+      "loss": 0.03318019211292267,
+      "elapsed_seconds": 303.54636883300003,
+      "eta_seconds": 524.3073643479091,
+      "gpu_percent_and_mib": "37, 697"
+    },
+    {
+      "step": 11250,
+      "loss": 0.029569167643785477,
+      "elapsed_seconds": 310.054202937,
+      "eta_seconds": 516.757004895,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 11500,
+      "loss": 0.021151311695575714,
+      "elapsed_seconds": 317.255492926,
+      "eta_seconds": 510.3675320983478,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 11750,
+      "loss": 0.036343395709991455,
+      "elapsed_seconds": 325.308983058,
+      "eta_seconds": 505.26714389859575,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 12000,
+      "loss": 0.02279050089418888,
+      "elapsed_seconds": 332.368750795,
+      "eta_seconds": 498.5531261925,
+      "gpu_percent_and_mib": "37, 697"
+    },
+    {
+      "step": 12250,
+      "loss": 0.025436583906412125,
+      "elapsed_seconds": 339.897956939,
+      "eta_seconds": 492.50520291161223,
+      "gpu_percent_and_mib": "43, 697"
+    },
+    {
+      "step": 12500,
+      "loss": 0.0251845121383667,
+      "elapsed_seconds": 346.99004770700003,
+      "eta_seconds": 485.7860667898001,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 12750,
+      "loss": 0.027621116489171982,
+      "elapsed_seconds": 354.359317482,
+      "eta_seconds": 479.42731188741175,
+      "gpu_percent_and_mib": "33, 697"
+    },
+    {
+      "step": 13000,
+      "loss": 0.024783818051218987,
+      "elapsed_seconds": 361.800697749,
+      "eta_seconds": 473.1239893640769,
+      "gpu_percent_and_mib": "42, 697"
+    },
+    {
+      "step": 13250,
+      "loss": 0.036339595913887024,
+      "elapsed_seconds": 368.975953391,
+      "eta_seconds": 466.44129956975473,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 13500,
+      "loss": 0.032194122672080994,
+      "elapsed_seconds": 375.783971004,
+      "eta_seconds": 459.2915201160001,
+      "gpu_percent_and_mib": "32, 697"
+    },
+    {
+      "step": 13750,
+      "loss": 0.028392741456627846,
+      "elapsed_seconds": 382.778491295,
+      "eta_seconds": 452.37458062136363,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 14000,
+      "loss": 0.024840097874403,
+      "elapsed_seconds": 390.743989014,
+      "eta_seconds": 446.5645588731429,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 14250,
+      "loss": 0.037728454917669296,
+      "elapsed_seconds": 397.625150694,
+      "eta_seconds": 439.48042971442106,
+      "gpu_percent_and_mib": "40, 697"
+    },
+    {
+      "step": 14500,
+      "loss": 0.013325870037078857,
+      "elapsed_seconds": 404.302799371,
+      "eta_seconds": 432.18575105175864,
+      "gpu_percent_and_mib": "33, 697"
+    },
+    {
+      "step": 14750,
+      "loss": 0.020030498504638672,
+      "elapsed_seconds": 411.054852368,
+      "eta_seconds": 424.98891516013566,
+      "gpu_percent_and_mib": "37, 697"
+    },
+    {
+      "step": 15000,
+      "loss": 0.0380951426923275,
+      "elapsed_seconds": 418.05653534600003,
+      "eta_seconds": 418.05653534600003,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 15250,
+      "loss": 0.03276614472270012,
+      "elapsed_seconds": 425.524433889,
+      "eta_seconds": 411.5728131057541,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 15500,
+      "loss": 0.026886923238635063,
+      "elapsed_seconds": 432.516029554,
+      "eta_seconds": 404.6117695827742,
+      "gpu_percent_and_mib": "30, 697"
+    },
+    {
+      "step": 15750,
+      "loss": 0.0254364050924778,
+      "elapsed_seconds": 439.377323531,
+      "eta_seconds": 397.53186414709523,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 16000,
+      "loss": 0.030158307403326035,
+      "elapsed_seconds": 446.26051007300003,
+      "eta_seconds": 390.477946313875,
+      "gpu_percent_and_mib": "38, 697"
+    },
+    {
+      "step": 16250,
+      "loss": 0.026991959661245346,
+      "elapsed_seconds": 453.369917771,
+      "eta_seconds": 383.62069965238464,
+      "gpu_percent_and_mib": "34, 697"
+    },
+    {
+      "step": 16500,
+      "loss": 0.025805030018091202,
+      "elapsed_seconds": 459.959440108,
+      "eta_seconds": 376.33045099745453,
+      "gpu_percent_and_mib": "34, 697"
+    },
+    {
+      "step": 16750,
+      "loss": 0.03602806478738785,
+      "elapsed_seconds": 467.013710953,
+      "eta_seconds": 369.42875642550746,
+      "gpu_percent_and_mib": "32, 697"
+    },
+    {
+      "step": 17000,
+      "loss": 0.0317886620759964,
+      "elapsed_seconds": 473.905313775,
+      "eta_seconds": 362.3981811220588,
+      "gpu_percent_and_mib": "32, 697"
+    },
+    {
+      "step": 17250,
+      "loss": 0.022627364844083786,
+      "elapsed_seconds": 480.986158405,
+      "eta_seconds": 355.51150838630434,
+      "gpu_percent_and_mib": "40, 697"
+    },
+    {
+      "step": 17500,
+      "loss": 0.03376888856291771,
+      "elapsed_seconds": 487.75828110400005,
+      "eta_seconds": 348.3987722171429,
+      "gpu_percent_and_mib": "40, 697"
+    },
+    {
+      "step": 17750,
+      "loss": 0.027208706364035606,
+      "elapsed_seconds": 494.742396418,
+      "eta_seconds": 341.4419355560845,
+      "gpu_percent_and_mib": "31, 697"
+    },
+    {
+      "step": 18000,
+      "loss": 0.04539359733462334,
+      "elapsed_seconds": 501.576164391,
+      "eta_seconds": 334.38410959400005,
+      "gpu_percent_and_mib": "38, 697"
+    },
+    {
+      "step": 18250,
+      "loss": 0.020025838166475296,
+      "elapsed_seconds": 508.89960053900006,
+      "eta_seconds": 327.6476880182603,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 18500,
+      "loss": 0.023586751893162727,
+      "elapsed_seconds": 515.964727648,
+      "eta_seconds": 320.73483070010815,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 18750,
+      "loss": 0.029878605157136917,
+      "elapsed_seconds": 523.027322114,
+      "eta_seconds": 313.81639326839996,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 19000,
+      "loss": 0.03166217356920242,
+      "elapsed_seconds": 530.586471563,
+      "eta_seconds": 307.18164143121055,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 19250,
+      "loss": 0.044487450271844864,
+      "elapsed_seconds": 538.71983602,
+      "eta_seconds": 300.8435447903896,
+      "gpu_percent_and_mib": "37, 697"
+    },
+    {
+      "step": 19500,
+      "loss": 0.03735598176717758,
+      "elapsed_seconds": 547.117839601,
+      "eta_seconds": 294.6019136313077,
+      "gpu_percent_and_mib": "42, 697"
+    },
+    {
+      "step": 19750,
+      "loss": 0.033765725791454315,
+      "elapsed_seconds": 555.778897115,
+      "eta_seconds": 288.44221242677213,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 20000,
+      "loss": 0.030755994841456413,
+      "elapsed_seconds": 563.7383998180001,
+      "eta_seconds": 281.86919990900003,
+      "gpu_percent_and_mib": "40, 697"
+    },
+    {
+      "step": 20250,
+      "loss": 0.040197934955358505,
+      "elapsed_seconds": 572.058788454,
+      "eta_seconds": 275.43571295933333,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 20500,
+      "loss": 0.030561281368136406,
+      "elapsed_seconds": 579.656791783,
+      "eta_seconds": 268.62144009456097,
+      "gpu_percent_and_mib": "34, 697"
+    },
+    {
+      "step": 20750,
+      "loss": 0.0274297297000885,
+      "elapsed_seconds": 586.406222194,
+      "eta_seconds": 261.4100026647952,
+      "gpu_percent_and_mib": "41, 697"
+    },
+    {
+      "step": 21000,
+      "loss": 0.01686929538846016,
+      "elapsed_seconds": 593.510633469,
+      "eta_seconds": 254.36170005814287,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 21250,
+      "loss": 0.02628140151500702,
+      "elapsed_seconds": 600.516841088,
+      "eta_seconds": 247.27164044799997,
+      "gpu_percent_and_mib": "40, 697"
+    },
+    {
+      "step": 21500,
+      "loss": 0.04275474324822426,
+      "elapsed_seconds": 607.499744755,
+      "eta_seconds": 240.17431769383725,
+      "gpu_percent_and_mib": "33, 697"
+    },
+    {
+      "step": 21750,
+      "loss": 0.028814353048801422,
+      "elapsed_seconds": 614.420537642,
+      "eta_seconds": 233.05606600213792,
+      "gpu_percent_and_mib": "40, 697"
+    },
+    {
+      "step": 22000,
+      "loss": 0.04023953527212143,
+      "elapsed_seconds": 622.040331899,
+      "eta_seconds": 226.1964843269091,
+      "gpu_percent_and_mib": "42, 697"
+    },
+    {
+      "step": 22250,
+      "loss": 0.026629600673913956,
+      "elapsed_seconds": 629.801030342,
+      "eta_seconds": 219.36889820901123,
+      "gpu_percent_and_mib": "41, 697"
+    },
+    {
+      "step": 22500,
+      "loss": 0.03195193409919739,
+      "elapsed_seconds": 636.845160879,
+      "eta_seconds": 212.281720293,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 22750,
+      "loss": 0.028719518333673477,
+      "elapsed_seconds": 643.395256943,
+      "eta_seconds": 205.0380489159011,
+      "gpu_percent_and_mib": "31, 697"
+    },
+    {
+      "step": 23000,
+      "loss": 0.02705080434679985,
+      "elapsed_seconds": 650.577874068,
+      "eta_seconds": 198.00196167286958,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 23250,
+      "loss": 0.027137253433465958,
+      "elapsed_seconds": 657.757565018,
+      "eta_seconds": 190.96187371490322,
+      "gpu_percent_and_mib": "40, 697"
+    },
+    {
+      "step": 23500,
+      "loss": 0.02595340833067894,
+      "elapsed_seconds": 665.151369232,
+      "eta_seconds": 183.97803829821274,
+      "gpu_percent_and_mib": "43, 697"
+    },
+    {
+      "step": 23750,
+      "loss": 0.026376720517873764,
+      "elapsed_seconds": 672.568031895,
+      "eta_seconds": 176.9915873407895,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 24000,
+      "loss": 0.02342292293906212,
+      "elapsed_seconds": 679.707489863,
+      "eta_seconds": 169.92687246575,
+      "gpu_percent_and_mib": "34, 697"
+    },
+    {
+      "step": 24250,
+      "loss": 0.025404442101716995,
+      "elapsed_seconds": 687.815584103,
+      "eta_seconds": 163.09029313782474,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 24500,
+      "loss": 0.02481546625494957,
+      "elapsed_seconds": 695.540308192,
+      "eta_seconds": 156.1417018390204,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 24750,
+      "loss": 0.032800283282995224,
+      "elapsed_seconds": 702.689603513,
+      "eta_seconds": 149.05537044215149,
+      "gpu_percent_and_mib": "41, 697"
+    },
+    {
+      "step": 25000,
+      "loss": 0.02045198529958725,
+      "elapsed_seconds": 709.744564531,
+      "eta_seconds": 141.9489129062,
+      "gpu_percent_and_mib": "28, 697"
+    },
+    {
+      "step": 25250,
+      "loss": 0.041910260915756226,
+      "elapsed_seconds": 716.868875283,
+      "eta_seconds": 134.85652109284158,
+      "gpu_percent_and_mib": "31, 697"
+    },
+    {
+      "step": 25500,
+      "loss": 0.023398488759994507,
+      "elapsed_seconds": 724.296926921,
+      "eta_seconds": 127.8171047507647,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 25750,
+      "loss": 0.023149734362959862,
+      "elapsed_seconds": 731.684253647,
+      "eta_seconds": 120.76342050484466,
+      "gpu_percent_and_mib": "40, 697"
+    },
+    {
+      "step": 26000,
+      "loss": 0.024501007050275803,
+      "elapsed_seconds": 738.766828984,
+      "eta_seconds": 113.6564352283077,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 26250,
+      "loss": 0.023227166384458542,
+      "elapsed_seconds": 746.173731155,
+      "eta_seconds": 106.59624730785714,
+      "gpu_percent_and_mib": "32, 697"
+    },
+    {
+      "step": 26500,
+      "loss": 0.03753001615405083,
+      "elapsed_seconds": 753.42619584,
+      "eta_seconds": 99.50912020528303,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 26750,
+      "loss": 0.03279992192983627,
+      "elapsed_seconds": 760.7454894480001,
+      "eta_seconds": 92.42702208246729,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 27000,
+      "loss": 0.0251464881002903,
+      "elapsed_seconds": 768.252947854,
+      "eta_seconds": 85.36143865044444,
+      "gpu_percent_and_mib": "32, 697"
+    },
+    {
+      "step": 27250,
+      "loss": 0.022228587418794632,
+      "elapsed_seconds": 775.594817487,
+      "eta_seconds": 78.27103662712845,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 27500,
+      "loss": 0.026144489645957947,
+      "elapsed_seconds": 783.214303171,
+      "eta_seconds": 71.20130028827272,
+      "gpu_percent_and_mib": "41, 697"
+    },
+    {
+      "step": 27750,
+      "loss": 0.02820414863526821,
+      "elapsed_seconds": 791.4310259380001,
+      "eta_seconds": 64.17008318416217,
+      "gpu_percent_and_mib": "34, 697"
+    },
+    {
+      "step": 28000,
+      "loss": 0.024346083402633667,
+      "elapsed_seconds": 797.9119823460001,
+      "eta_seconds": 56.99371302471429,
+      "gpu_percent_and_mib": "35, 697"
+    },
+    {
+      "step": 28250,
+      "loss": 0.029558449983596802,
+      "elapsed_seconds": 805.386522217,
+      "eta_seconds": 49.891200491318585,
+      "gpu_percent_and_mib": "38, 697"
+    },
+    {
+      "step": 28500,
+      "loss": 0.0533217117190361,
+      "elapsed_seconds": 812.615551542,
+      "eta_seconds": 42.76923955484211,
+      "gpu_percent_and_mib": "30, 697"
+    },
+    {
+      "step": 28750,
+      "loss": 0.029320254921913147,
+      "elapsed_seconds": 819.489195075,
+      "eta_seconds": 35.62996500326087,
+      "gpu_percent_and_mib": "41, 697"
+    },
+    {
+      "step": 29000,
+      "loss": 0.0324116051197052,
+      "elapsed_seconds": 826.810173266,
+      "eta_seconds": 28.51069562986207,
+      "gpu_percent_and_mib": "42, 697"
+    },
+    {
+      "step": 29250,
+      "loss": 0.009977045468986034,
+      "elapsed_seconds": 833.418767117,
+      "eta_seconds": 21.369711977358975,
+      "gpu_percent_and_mib": "36, 697"
+    },
+    {
+      "step": 29500,
+      "loss": 0.03319380804896355,
+      "elapsed_seconds": 841.734568316,
+      "eta_seconds": 14.266687598576272,
+      "gpu_percent_and_mib": "39, 697"
+    },
+    {
+      "step": 29750,
+      "loss": 0.018666043877601624,
+      "elapsed_seconds": 850.679597985,
+      "eta_seconds": 7.148568050294117,
+      "gpu_percent_and_mib": "38, 697"
+    },
+    {
+      "step": 30000,
+      "loss": 0.04360652714967728,
+      "elapsed_seconds": 858.95022439,
+      "eta_seconds": 0.0,
+      "gpu_percent_and_mib": "29, 697"
+    }
+  ],
+  "checkpoint_metrics": [
+    {
+      "step": 2000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.281198501586914,
+          "mask_psnr_db": 16.619787216186523
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.268890380859375,
+          "mask_psnr_db": 16.73920440673828
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.25347328186035,
+          "mask_psnr_db": 16.521739959716797
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.240882873535156,
+          "mask_psnr_db": 16.036479949951172
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.129390716552734,
+          "mask_psnr_db": 13.250657081604004
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.136856079101562,
+          "mask_psnr_db": 12.217178344726562
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.181060791015625,
+          "mask_psnr_db": 13.88771915435791
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.16437339782715,
+          "mask_psnr_db": 17.393964767456055
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.145357131958008,
+          "mask_psnr_db": 16.880699157714844
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.126136779785156,
+          "mask_psnr_db": 16.8338565826416
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.077232360839844,
+          "mask_psnr_db": 15.74644660949707
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.237403869628906,
+          "mask_psnr_db": 17.86025619506836
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.276981353759766,
+          "mask_psnr_db": 16.994028091430664
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.28264045715332,
+          "mask_psnr_db": 16.96588897705078
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.27796173095703,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.259246826171875,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 4000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.28386878967285,
+          "mask_psnr_db": 16.619667053222656
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.27577018737793,
+          "mask_psnr_db": 16.73920440673828
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.27210807800293,
+          "mask_psnr_db": 18.269065856933594
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.268285751342773,
+          "mask_psnr_db": 17.155864715576172
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.15508460998535,
+          "mask_psnr_db": 14.026503562927246
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.165842056274414,
+          "mask_psnr_db": 12.783206939697266
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.19009017944336,
+          "mask_psnr_db": 14.55256462097168
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.218402862548828,
+          "mask_psnr_db": 19.968862533569336
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.21541404724121,
+          "mask_psnr_db": 18.959243774414062
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.202491760253906,
+          "mask_psnr_db": 18.246768951416016
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.147214889526367,
+          "mask_psnr_db": 17.73464012145996
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.231842041015625,
+          "mask_psnr_db": 17.999473571777344
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.28853988647461,
+          "mask_psnr_db": 18.407215118408203
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.284778594970703,
+          "mask_psnr_db": 17.016979217529297
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.277748107910156,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.2677001953125,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 6000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.28504180908203,
+          "mask_psnr_db": 16.61766242980957
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.275352478027344,
+          "mask_psnr_db": 16.73920440673828
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.2635440826416,
+          "mask_psnr_db": 18.150039672851562
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.271648406982422,
+          "mask_psnr_db": 17.54909324645996
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.182476043701172,
+          "mask_psnr_db": 14.18014144897461
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.176645278930664,
+          "mask_psnr_db": 12.780757904052734
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.19970703125,
+          "mask_psnr_db": 14.717475891113281
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.226253509521484,
+          "mask_psnr_db": 21.42723846435547
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.212799072265625,
+          "mask_psnr_db": 19.590017318725586
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.19591522216797,
+          "mask_psnr_db": 18.021024703979492
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.17899513244629,
+          "mask_psnr_db": 17.52448272705078
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.23697280883789,
+          "mask_psnr_db": 17.926408767700195
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.289932250976562,
+          "mask_psnr_db": 18.53664207458496
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.27280616760254,
+          "mask_psnr_db": 17.160404205322266
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.27930450439453,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.269439697265625,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 7000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.283964157104492,
+          "mask_psnr_db": 16.616771697998047
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.277950286865234,
+          "mask_psnr_db": 16.73920440673828
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.26730728149414,
+          "mask_psnr_db": 18.204498291015625
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.271591186523438,
+          "mask_psnr_db": 17.555444717407227
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.19101905822754,
+          "mask_psnr_db": 14.305370330810547
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.180471420288086,
+          "mask_psnr_db": 13.101778984069824
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.197744369506836,
+          "mask_psnr_db": 14.653414726257324
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.218944549560547,
+          "mask_psnr_db": 21.486474990844727
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.222929000854492,
+          "mask_psnr_db": 20.099456787109375
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.21662712097168,
+          "mask_psnr_db": 18.550933837890625
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.169601440429688,
+          "mask_psnr_db": 16.994895935058594
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.231422424316406,
+          "mask_psnr_db": 17.971689224243164
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.293838500976562,
+          "mask_psnr_db": 18.901493072509766
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.270835876464844,
+          "mask_psnr_db": 16.97688102722168
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.281475067138672,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.268611907958984,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 8000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.28569984436035,
+          "mask_psnr_db": 16.613384246826172
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.28104591369629,
+          "mask_psnr_db": 16.73920440673828
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.26892852783203,
+          "mask_psnr_db": 18.63092613220215
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.274330139160156,
+          "mask_psnr_db": 17.79074478149414
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.19480323791504,
+          "mask_psnr_db": 14.566326141357422
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.18161392211914,
+          "mask_psnr_db": 12.94356918334961
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.189302444458008,
+          "mask_psnr_db": 14.690889358520508
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.22085189819336,
+          "mask_psnr_db": 23.667190551757812
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.23163414001465,
+          "mask_psnr_db": 20.591529846191406
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.216278076171875,
+          "mask_psnr_db": 19.14515495300293
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.160491943359375,
+          "mask_psnr_db": 18.030174255371094
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.226049423217773,
+          "mask_psnr_db": 16.787565231323242
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.295326232910156,
+          "mask_psnr_db": 19.10638999938965
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.274436950683594,
+          "mask_psnr_db": 17.103986740112305
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.28327178955078,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.26879119873047,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 10000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.28288459777832,
+          "mask_psnr_db": 16.614450454711914
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.283239364624023,
+          "mask_psnr_db": 16.740144729614258
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.262306213378906,
+          "mask_psnr_db": 18.75815773010254
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.276145935058594,
+          "mask_psnr_db": 18.10369300842285
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.199373245239258,
+          "mask_psnr_db": 15.14533805847168
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.188804626464844,
+          "mask_psnr_db": 13.23495864868164
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.186920166015625,
+          "mask_psnr_db": 14.645368576049805
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.207738876342773,
+          "mask_psnr_db": 23.692794799804688
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.19963836669922,
+          "mask_psnr_db": 20.865341186523438
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.193708419799805,
+          "mask_psnr_db": 18.208852767944336
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.146379470825195,
+          "mask_psnr_db": 17.443429946899414
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.21993637084961,
+          "mask_psnr_db": 17.32179832458496
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.29677963256836,
+          "mask_psnr_db": 19.17803382873535
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.273086547851562,
+          "mask_psnr_db": 16.83709716796875
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.284414291381836,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.266498565673828,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 12000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.2823486328125,
+          "mask_psnr_db": 16.604576110839844
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.286651611328125,
+          "mask_psnr_db": 16.834877014160156
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.2655086517334,
+          "mask_psnr_db": 19.04413414001465
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.277544021606445,
+          "mask_psnr_db": 18.241802215576172
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.202856063842773,
+          "mask_psnr_db": 15.331565856933594
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.18429183959961,
+          "mask_psnr_db": 13.200969696044922
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.186508178710938,
+          "mask_psnr_db": 14.529535293579102
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.21075439453125,
+          "mask_psnr_db": 23.311689376831055
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.175025939941406,
+          "mask_psnr_db": 20.882299423217773
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.193313598632812,
+          "mask_psnr_db": 18.95438575744629
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.19600486755371,
+          "mask_psnr_db": 19.586252212524414
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.224580764770508,
+          "mask_psnr_db": 18.201858520507812
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.29633331298828,
+          "mask_psnr_db": 19.172779083251953
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.274168014526367,
+          "mask_psnr_db": 16.913427352905273
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.285762786865234,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.26802635192871,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 14000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.276506423950195,
+          "mask_psnr_db": 16.618804931640625
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.284313201904297,
+          "mask_psnr_db": 17.743331909179688
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.266996383666992,
+          "mask_psnr_db": 19.071311950683594
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.278776168823242,
+          "mask_psnr_db": 18.37360382080078
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.202966690063477,
+          "mask_psnr_db": 15.269316673278809
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.186880111694336,
+          "mask_psnr_db": 13.240215301513672
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.194244384765625,
+          "mask_psnr_db": 14.518685340881348
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.21735954284668,
+          "mask_psnr_db": 22.708683013916016
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.19193458557129,
+          "mask_psnr_db": 21.307796478271484
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.20203399658203,
+          "mask_psnr_db": 18.889902114868164
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.207996368408203,
+          "mask_psnr_db": 19.46198081970215
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.230098724365234,
+          "mask_psnr_db": 18.04407501220703
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.295440673828125,
+          "mask_psnr_db": 19.28873062133789
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.272506713867188,
+          "mask_psnr_db": 16.82830238342285
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.286636352539062,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.26868438720703,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 15000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.272525787353516,
+          "mask_psnr_db": 16.624990463256836
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.284822463989258,
+          "mask_psnr_db": 18.150856018066406
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.266752243041992,
+          "mask_psnr_db": 19.066904067993164
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.27933120727539,
+          "mask_psnr_db": 18.50251579284668
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.20425033569336,
+          "mask_psnr_db": 15.32967472076416
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.186891555786133,
+          "mask_psnr_db": 13.283585548400879
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.18948745727539,
+          "mask_psnr_db": 14.593164443969727
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.21807098388672,
+          "mask_psnr_db": 22.62394142150879
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.20671844482422,
+          "mask_psnr_db": 21.121723175048828
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.220386505126953,
+          "mask_psnr_db": 19.517887115478516
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.210018157958984,
+          "mask_psnr_db": 19.396221160888672
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.2274112701416,
+          "mask_psnr_db": 18.703353881835938
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.295516967773438,
+          "mask_psnr_db": 19.30976104736328
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.26935577392578,
+          "mask_psnr_db": 16.726459503173828
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.28666114807129,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.269256591796875,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 16000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.269630432128906,
+          "mask_psnr_db": 16.5316162109375
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.28550910949707,
+          "mask_psnr_db": 18.37258529663086
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.264957427978516,
+          "mask_psnr_db": 18.738842010498047
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.27992057800293,
+          "mask_psnr_db": 18.378690719604492
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.203887939453125,
+          "mask_psnr_db": 15.50662899017334
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.179916381835938,
+          "mask_psnr_db": 13.219977378845215
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.18844223022461,
+          "mask_psnr_db": 14.668039321899414
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.213680267333984,
+          "mask_psnr_db": 23.327627182006836
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.203819274902344,
+          "mask_psnr_db": 21.228084564208984
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.20425796508789,
+          "mask_psnr_db": 19.081357955932617
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.20005989074707,
+          "mask_psnr_db": 18.763530731201172
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.22360610961914,
+          "mask_psnr_db": 18.236846923828125
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.29546546936035,
+          "mask_psnr_db": 19.293180465698242
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.270721435546875,
+          "mask_psnr_db": 16.965423583984375
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.287195205688477,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.269010543823242,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 18000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.253339767456055,
+          "mask_psnr_db": 16.408479690551758
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.283123016357422,
+          "mask_psnr_db": 19.32476234436035
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.263587951660156,
+          "mask_psnr_db": 18.92450523376465
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.279985427856445,
+          "mask_psnr_db": 18.33635711669922
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.20794677734375,
+          "mask_psnr_db": 15.570878028869629
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.18663215637207,
+          "mask_psnr_db": 13.364211082458496
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.188365936279297,
+          "mask_psnr_db": 14.527195930480957
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.208114624023438,
+          "mask_psnr_db": 23.68720245361328
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.201038360595703,
+          "mask_psnr_db": 21.409637451171875
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.201669692993164,
+          "mask_psnr_db": 19.05990219116211
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.20948028564453,
+          "mask_psnr_db": 19.413183212280273
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.22576332092285,
+          "mask_psnr_db": 17.88255500793457
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.29526710510254,
+          "mask_psnr_db": 19.345012664794922
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.27191162109375,
+          "mask_psnr_db": 16.96854019165039
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.287601470947266,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.270305633544922,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 20000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.26166534423828,
+          "mask_psnr_db": 16.598875045776367
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.287874221801758,
+          "mask_psnr_db": 19.752805709838867
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.2629451751709,
+          "mask_psnr_db": 18.82341957092285
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.27982521057129,
+          "mask_psnr_db": 18.397415161132812
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.20636749267578,
+          "mask_psnr_db": 15.496210098266602
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.185575485229492,
+          "mask_psnr_db": 13.402289390563965
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.18937873840332,
+          "mask_psnr_db": 14.70329475402832
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.208820343017578,
+          "mask_psnr_db": 23.510026931762695
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.208118438720703,
+          "mask_psnr_db": 21.233768463134766
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.20406723022461,
+          "mask_psnr_db": 18.881345748901367
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.205228805541992,
+          "mask_psnr_db": 18.98025131225586
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.22557830810547,
+          "mask_psnr_db": 17.722036361694336
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.295764923095703,
+          "mask_psnr_db": 19.486652374267578
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.271804809570312,
+          "mask_psnr_db": 17.027814865112305
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.287364959716797,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.270275115966797,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 22000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.263465881347656,
+          "mask_psnr_db": 16.492015838623047
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.295955657958984,
+          "mask_psnr_db": 20.103092193603516
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.263439178466797,
+          "mask_psnr_db": 19.121070861816406
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.279876708984375,
+          "mask_psnr_db": 18.4578800201416
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.207040786743164,
+          "mask_psnr_db": 15.593123435974121
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.18503761291504,
+          "mask_psnr_db": 13.405146598815918
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.191659927368164,
+          "mask_psnr_db": 14.730833053588867
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.2127742767334,
+          "mask_psnr_db": 23.86089515686035
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.213115692138672,
+          "mask_psnr_db": 21.252965927124023
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.205135345458984,
+          "mask_psnr_db": 18.491050720214844
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.200050354003906,
+          "mask_psnr_db": 18.32807731628418
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.22367286682129,
+          "mask_psnr_db": 17.89907455444336
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.29560661315918,
+          "mask_psnr_db": 19.467065811157227
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.2718505859375,
+          "mask_psnr_db": 17.017789840698242
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.28754234313965,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.270248413085938,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 24000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.27298355102539,
+          "mask_psnr_db": 16.781457901000977
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.296581268310547,
+          "mask_psnr_db": 20.162113189697266
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.26195526123047,
+          "mask_psnr_db": 18.89443588256836
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.280338287353516,
+          "mask_psnr_db": 18.4738712310791
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.2100830078125,
+          "mask_psnr_db": 15.582773208618164
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.186338424682617,
+          "mask_psnr_db": 13.44821548461914
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.196434020996094,
+          "mask_psnr_db": 14.822779655456543
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.216224670410156,
+          "mask_psnr_db": 22.88728904724121
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.214996337890625,
+          "mask_psnr_db": 21.1746826171875
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.21645736694336,
+          "mask_psnr_db": 18.74680519104004
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.20781135559082,
+          "mask_psnr_db": 18.82151222229004
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.22264862060547,
+          "mask_psnr_db": 17.793615341186523
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.295808792114258,
+          "mask_psnr_db": 19.60948371887207
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.2718448638916,
+          "mask_psnr_db": 16.932987213134766
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.287765502929688,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.270414352416992,
+          "mask_psnr_db": 15.29141902923584
+        }
+      ]
+    },
+    {
+      "step": 26000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.287494659423828,
+          "mask_psnr_db": 17.385007858276367
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.295244216918945,
+          "mask_psnr_db": 20.194509506225586
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.262348175048828,
+          "mask_psnr_db": 18.91889762878418
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.280128479003906,
+          "mask_psnr_db": 18.46440887451172
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.21045684814453,
+          "mask_psnr_db": 15.580000877380371
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.185691833496094,
+          "mask_psnr_db": 13.430418968200684
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.195375442504883,
+          "mask_psnr_db": 14.774406433105469
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.213619232177734,
+          "mask_psnr_db": 23.611433029174805
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.209989547729492,
+          "mask_psnr_db": 21.369237899780273
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.211923599243164,
+          "mask_psnr_db": 18.709033966064453
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.20907974243164,
+          "mask_psnr_db": 18.808422088623047
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.218738555908203,
+          "mask_psnr_db": 17.290170669555664
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.295310974121094,
+          "mask_psnr_db": 19.575674057006836
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.271820068359375,
+          "mask_psnr_db": 16.971139907836914
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.288349151611328,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.27012825012207,
+          "mask_psnr_db": 15.291133880615234
+        }
+      ]
+    },
+    {
+      "step": 28000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.28691864013672,
+          "mask_psnr_db": 17.232606887817383
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.292522430419922,
+          "mask_psnr_db": 20.213815689086914
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.261857986450195,
+          "mask_psnr_db": 18.938175201416016
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.280752182006836,
+          "mask_psnr_db": 18.592836380004883
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.210556030273438,
+          "mask_psnr_db": 15.59463882446289
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.185842514038086,
+          "mask_psnr_db": 13.418525695800781
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.194364547729492,
+          "mask_psnr_db": 14.7172212600708
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.212997436523438,
+          "mask_psnr_db": 23.814476013183594
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.214675903320312,
+          "mask_psnr_db": 21.153400421142578
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.214567184448242,
+          "mask_psnr_db": 18.494123458862305
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.20301055908203,
+          "mask_psnr_db": 18.443553924560547
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.22185516357422,
+          "mask_psnr_db": 17.90085792541504
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.294633865356445,
+          "mask_psnr_db": 19.59286117553711
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.2714786529541,
+          "mask_psnr_db": 16.977540969848633
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.288776397705078,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.270212173461914,
+          "mask_psnr_db": 15.291129112243652
+        }
+      ]
+    },
+    {
+      "step": 30000,
+      "validation": [
+        {
+          "time": 0.0,
+          "full_psnr_db": 22.288427352905273,
+          "mask_psnr_db": 17.5100040435791
+        },
+        {
+          "time": 0.0625,
+          "full_psnr_db": 22.293119430541992,
+          "mask_psnr_db": 20.213544845581055
+        },
+        {
+          "time": 0.125,
+          "full_psnr_db": 22.261810302734375,
+          "mask_psnr_db": 18.927480697631836
+        },
+        {
+          "time": 0.1875,
+          "full_psnr_db": 22.280330657958984,
+          "mask_psnr_db": 18.57476043701172
+        },
+        {
+          "time": 0.25,
+          "full_psnr_db": 22.209270477294922,
+          "mask_psnr_db": 15.611172676086426
+        },
+        {
+          "time": 0.3125,
+          "full_psnr_db": 22.18592071533203,
+          "mask_psnr_db": 13.463722229003906
+        },
+        {
+          "time": 0.375,
+          "full_psnr_db": 22.193584442138672,
+          "mask_psnr_db": 14.747077941894531
+        },
+        {
+          "time": 0.4375,
+          "full_psnr_db": 22.21073341369629,
+          "mask_psnr_db": 23.762189865112305
+        },
+        {
+          "time": 0.5,
+          "full_psnr_db": 22.214576721191406,
+          "mask_psnr_db": 21.214492797851562
+        },
+        {
+          "time": 0.5625,
+          "full_psnr_db": 22.222431182861328,
+          "mask_psnr_db": 19.056594848632812
+        },
+        {
+          "time": 0.625,
+          "full_psnr_db": 22.20523452758789,
+          "mask_psnr_db": 18.58835220336914
+        },
+        {
+          "time": 0.6875,
+          "full_psnr_db": 22.222259521484375,
+          "mask_psnr_db": 17.924367904663086
+        },
+        {
+          "time": 0.75,
+          "full_psnr_db": 22.303058624267578,
+          "mask_psnr_db": 23.182456970214844
+        },
+        {
+          "time": 0.8125,
+          "full_psnr_db": 22.294719696044922,
+          "mask_psnr_db": 19.591915130615234
+        },
+        {
+          "time": 0.875,
+          "full_psnr_db": 22.2718505859375,
+          "mask_psnr_db": 17.002214431762695
+        },
+        {
+          "time": 0.9375,
+          "full_psnr_db": 22.28907012939453,
+          "mask_psnr_db": 17.329551696777344
+        },
+        {
+          "time": 1.0,
+          "full_psnr_db": 22.270427703857422,
+          "mask_psnr_db": 15.291130065917969
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 867.816024349,
+  "limitations": "Small-grid actor-only trial with supervised times and approximate synchronization/masks. Actor xyz/scale/quaternion deform; reference appearance and background frozen. Canonical anchoring adapts upstream deformation. Coarse rasterization follows explicit deformation. Interpolation lacks ground truth; no rigid tracking/rotation claim.",
+  "run": "outputs/temporal-long-20261203-180336-536913Z/run",
+  "reviewed_images": 51,
+  "mean_candidate_mask_psnr_db": {
+    "temporal": 18.35241345798268,
+    "static": 14.354977551628561
+  },
+  "improved_nonreference_instants": 16,
+  "canonical_comparison": "Reference instant is hard-anchored, so equal scores there are expected.",
+  "interpretation": "Movement is learned but the board fragments and endpoints remain incorrect. Numeric candidate-mask improvements are not faithful shape/rotation reconstruction. No new training was launched during review.",
+  "input_manifest_and_reference_files_unchanged": true
+}
